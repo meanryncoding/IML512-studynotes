@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IML512 Digital Literacy revision</title>
+<meta name="description" content="Interactive notes, quizzes with answers and flashcards for IML512 Digital Literacy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232233c9'/%3E%3Cpath d='M6 20h20v6H6z' fill='%23ffe84d'/%3E%3Cpath d='M9 7h14v4H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d1038);--ink:light-dark(#15184d,#eceeff);--soft:light-dark(#54588a,#b0b5e6);
+--blue:light-dark(#2233c9,#2a3ad6);--link:light-dark(#2233c9,#aab4ff);--tint:light-dark(#eef0ff,#191d55);--line:light-dark(#c9cef5,#3a4090);
+--hi:#ffe84d;--hi-ink:#15184d;--pink:light-dark(#ffd0e3,#5a2350);--ok:light-dark(#0b7a4a,#6fe3ae);--okbg:light-dark(#dcf7e9,#0f3f38);--no:light-dark(#b81845,#ff9dba);--nobg:light-dark(#ffe3eb,#4a1838)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.num{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem);font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}h3{font-size:1.25rem;font-weight:700}
+p{margin:.7em 0;max-width:70ch}a{color:var(--link)}
+.wrap{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,36px)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.blue :focus-visible{outline-color:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;font-size:1.05rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}.btn.line{background:none;color:var(--link);border-color:var(--line)}.btn.hi{background:var(--hi);border-color:var(--hi);color:var(--hi-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft)}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+header b{font:800 1.15rem Gabarito,sans-serif;color:var(--link)}header a{text-decoration:none}
+nav{display:flex}nav a{padding:12px clamp(8px,1.6vw,16px);font-weight:700;color:var(--ink)}
+nav a[aria-current]{box-shadow:inset 0 -5px var(--hi)}
+.blue{background:var(--blue);color:#fff}.blue .muted{color:#d5daff}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-block:24px;font-size:.93rem;color:var(--soft)}
+@media(max-width:480px){header b span{display:none}}
+@media print{header,footer,.noprint,aside{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#home"><b>IML512<span> revision</span></b></a><nav aria-label="Main"><a href="#home">Notes</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a></nav></div></header>
+<style>
+/* Home: course map */
+.map{position:relative;height:640px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg path{fill:none;stroke:#8f9bff;stroke-width:3}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:330px;text-align:center}
+.core p{margin:12px auto 18px;max-width:30ch}
+.node{position:absolute;transform:translate(-50%,-50%);width:250px;min-height:96px;padding:12px 16px 14px;background:#fff;color:#15184d;border-radius:8px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.node strong{font:700 1.14rem/1.15 Gabarito,sans-serif}
+.node:hover{background:var(--hi)}
+.node small{font-size:.86rem;color:#454a80}
+.bar{height:7px;background:#d9ddff;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hi);box-shadow:inset 0 0 0 1px #b39a00;border-radius:4px}
+.node:hover .bar i{background:#2233c9;box-shadow:none}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-block:48px 0}
+.ways p{margin:.5em 0 1em}
+@media(max-width:1000px){.map{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:32px}.map svg{display:none}.core,.node{position:static;transform:none;width:auto}.core{grid-column:1/-1;text-align:left;margin-bottom:12px}.core p{margin-inline:0}.core .row{justify-content:flex-start!important}.ways{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.node{min-height:0}}
+/* Topic */
+.top{padding-block:36px 32px}.top p{margin:.6em 0 0;font-size:1.12rem}
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-top:32px}
+aside{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+aside a{display:block;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:.97rem;line-height:1.3;border-radius:6px}aside a:hover{background:var(--tint)}aside a.done::after{content:" (done)";color:var(--ok)}
+.tool{position:sticky;top:61px;z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.sec{padding-block:30px 26px;border-bottom:1px solid var(--line)}
+.sec ul,.sec ol{padding-left:1.3em;max-width:72ch;margin:.7em 0}.sec li{margin:.35em 0}
+mark{background:light-dark(#fff29a,#fff29a00);color:inherit;padding:.05em .18em;border-radius:3px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(prefers-color-scheme:dark){mark{color:var(--hi)}}
+.cover mark{cursor:pointer}.cover mark:not(.show){background:var(--hi);color:transparent;user-select:none}
+.eg,.tip{padding:14px 18px;border-radius:8px;margin:1em 0;max-width:74ch}.eg{background:var(--tint)}.tip{background:var(--pink)}
+.eg b:first-child,.tip b:first-child{font-family:Gabarito,sans-serif}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font-size:.98rem}th{text-align:left;font-family:Gabarito,sans-serif;border-bottom:3px solid var(--link);padding:8px 14px 8px 0;vertical-align:bottom}td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.chk{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:700}.chk input{width:22px;height:22px;accent-color:#2233c9}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);padding-top:20px;gap:12px}aside{position:static;max-height:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}aside h3{grid-column:1/-1}aside a{min-height:44px}}
+@media(max-width:480px){.tool{gap:8px;flex-wrap:nowrap}.tool .btn{flex:1;padding:8px 6px;font-size:.98rem}}
+@media(max-width:600px){table{font-size:.92rem}td,th{padding-right:10px}}
+/* Sort, written */
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item p{margin:0 0 8px;font-weight:700}
+.pill{min-height:44px;padding:6px 14px;border:2px solid var(--line);background:none;border-radius:8px;cursor:pointer}.pill:hover{border-color:var(--link)}
+.pill[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.pill.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+textarea{width:100%;min-height:120px;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);margin:10px 0;resize:vertical}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}
+/* Quiz, cards */
+.stage{max-width:800px;margin:auto;padding-block:36px}
+fieldset{border:0;padding:0;margin:26px 0}legend{font:700 1.2rem Gabarito,sans-serif;padding:0;margin-bottom:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;margin:10px 0;border:2px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--link);background:var(--tint)}.opt b{font-family:Gabarito,sans-serif;color:var(--link)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}.opt.pick{border-color:var(--link);background:var(--tint)}
+.opt em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}.ok em{color:var(--ok)}.no em{color:var(--no)}
+.prog{height:10px;background:var(--tint);border-radius:5px;overflow:hidden;margin:12px 0 28px}.prog i{display:block;height:100%;background:var(--blue)}
+.score{margin:.25em 0 .15em;font:800 clamp(3.4rem,12vw,6rem)/1 Gabarito,sans-serif}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 120px 56px;gap:12px;align-items:center;padding:8px 0}.res .prog{margin:0}
+.card{display:grid;place-items:center;width:100%;min-height:290px;padding:28px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;text-align:center;font:700 clamp(1.5rem,4vw,2.2rem)/1.2 Gabarito,sans-serif}
+.card.back{background:var(--hi);color:var(--hi-ink);font:400 1.25rem/1.5 "Atkinson Hyperlegible",sans-serif}
+</style>
+<main id="app" tabindex="-1" style="outline:0"><div class="wrap" style="padding-block:40px"><h1>IML512 Digital Literacy</h1><p>Loading your notes. This page needs JavaScript turned on.</p></div></main>
+<footer><div class="wrap">Revision notes for IML512 Digital Literacy, summarised from the lecture and revision slides. Your progress is saved only in this browser. <button class="pill" id="reset">Clear my progress</button></div></footer>
+<script>
+/* Markup used in notes:  ==key term==  **bold**  "- " bullet  "1. " numbered  "|" table row  "> " example  "! " exam tip
+   Questions: [note section, question, [correct answer, wrong, wrong, wrong], explanation]
+   True/false: [note section, statement, true or false, explanation]                                   */
+const TOPICS = [];
+TOPICS.push({
+title:"Introduction to digital literacy", short:"Introduction",
+blurb:"What digital literacy means, how it evolved, and the theories behind it.",
+take:"Think critically. Use technology safely. Participate responsibly.",
+notes:[
+["What digital literacy means",`
+Digital literacy is the ability to ==access, understand, evaluate, create and communicate== information through digital technologies ==safely, ethically and effectively==. It combines knowledge, practical skills and attitudes, so it is more than knowing how to operate a device.
+The definition brings together three questions:
+- **Can I use it?** ==Operational ability==
+- **Can I judge it?** ==Critical understanding==
+- **Can I use it responsibly?** ==Ethical and social awareness==
+> A student gets a scholarship advert on WhatsApp. Digital literacy means identifying the organisation, finding the announcement on its official website independently, checking conditions and deadline, asking whether the personal data requested is appropriate, then deciding whether to share it.`],
+["How scholars define it",`
+| Source | Main idea |
+| Gilster (1997) | Understand and use information in many formats from many sources via computers. It is about ==mastering ideas, not keystrokes==. |
+| Eshet-Alkalai (2004) | More than operating devices: ==thinking, technical, social and emotional== abilities. |
+| Ng (2012) | Three connected dimensions: ==technical, cognitive, social-emotional==. |
+| Law et al. (2018), UNESCO | Access, manage, understand, combine, evaluate, create and communicate information safely, for ==work and entrepreneurship==. |
+| Agir and Mohd Matore (2022), Malaysia | Interpret digital resources, build meaning across formats and join online dialogue. |
+| Md Nawi et al. (2023), Malaysia | Find and analyse online information in English (postgraduate online reading). |
+Newspapers stress different things too: Malay Mail 2026 (critical thinking and scams), The Guardian 2020 (workplace competence and productivity), Malay Mail 2018 (information use and content creation).
+! Definitions differ in scope and context. The common thread is tool use, judgement, communication and responsibility.`],
+["Related literacies",`
+| Literacy | Emphasis | Example |
+| ==Computer== | Operate computers and software | Organise files, format a document |
+| ==Information== | Find, evaluate and use information | Select credible evidence for an assignment |
+| ==Media== | Interpret media messages and their purposes | Recognise persuasion in an advert |
+| ==Data== | Interpret and question data | Check a chart's units, sample and scale |
+| ==AI== | Understand and critically use AI | Verify an AI explanation with reliable sources |
+| ==Digital== | Act effectively and responsibly online | Research, collaborate, create, protect information |`],
+["Evolution of digital literacy",`
+Early computer education focused on operating devices. Networked information then demanded navigation, evaluating authorship, comparing sources and combining information. ==Paul Gilster's Digital Literacy (1997)== popularised this broader view.
+| Period | Focus | Example |
+| Before the 1990s | ==Use computers== | Save and organise an assignment |
+| 1990s | ==Find and check== | Compare sources for coursework |
+| 2000s | ==Create and collaborate== | Write a blog, edit a shared document |
+| 2010s | ==Participate safely== | Check a post before sharing |
+| 2020 onwards | ==Verify AI== | Verify AI facts and references |
+Earlier skills stay essential; each stage adds new responsibilities. The periods are approximate and overlap.
+**Five current priorities:** check information, AI literacy, digital wellbeing, protect and act responsibly, keep learning. ==DigComp 3.0 (2025)== puts AI-related knowledge, skills and attitudes across all 21 competencies.`],
+["Epistemology: how do we know?",`
+==Epistemology== examines knowledge, evidence, justification and the grounds for belief. Online content can look convincing through professional design, confident language, repetition and endorsements, so judge the claim and its evidence. ACRL adds that authority depends on expertise, information need and context.
+**Six questions before accepting a digital claim:**
+1. ==Identify==: what exactly is being claimed?
+2. ==Trace==: where did the claim originate?
+3. ==Examine==: what evidence is provided?
+4. ==Compare==: what do independent sources report?
+5. ==Judge==: how strong is the available support?
+6. ==Reconsider==: what uncertainty remains?
+**Know the difference:** an ==opinion== is a judgement or preference; a ==claim== is a statement that may need verification; ==evidence== supports or challenges a claim; ==knowledge== is understanding supported by appropriate justification.`],
+["Lateral reading",`
+==Lateral reading== means leaving a website to investigate its source and claims elsewhere.
+- Investigate the author or organisation.
+- Locate the original report or study.
+- Compare independent coverage.
+- Check whether the evidence really supports the claim.
+**Evidence:** ==Wineburg and McGrew (2019)== studied 45 people: historians, professional fact-checkers and university students. The ==fact-checkers== read laterally and reached better-warranted conclusions than people who relied on features inside the website.
+! Attractive design and official-looking logos are not enough to prove credibility.`],
+["Theory and models",`
+**==Connectivism== (Siemens, 2005):** learning happens through connections among people and information sources. Useful knowledge is distributed across networks, connections support continuing learning, and we must notice when information needs updating. Treat it as a perspective, not a full explanation of all learning.
+**Eshet-Alkalai (2004), five literacies:**
+| Literacy | Meaning | Example |
+| ==Photo-visual== | Understand visual representations | Interpret icons and interfaces |
+| ==Reproduction== | Create meaningful content from existing material | Original synthesis with attribution |
+| ==Branching== | Navigate nonlinear information | Follow relevant links but keep research focus |
+| ==Information== | Evaluate quality and validity | Compare evidence for online claims |
+| ==Socio-emotional== | Understand and manage online interaction | Communicate thoughtfully in a group |
+**Ng (2012), three dimensions:** ==technical== (use tools, solve operational problems), ==cognitive== (understand, evaluate, make sense), ==social-emotional== (communicate and behave appropriately). Ng found that digital literacy can be taught, but self-perception is not proof of demonstrated competence.
+**==DigComp== five areas:** information and data literacy; communication and collaboration; digital content creation; safety; problem-solving.
+! Models explain dimensions. Competency frameworks organise learning goals.`],
+["Why it matters in daily life",`
+Six reasons: ==learning, agency, responsibility, participation, adaptability, inclusion==.
+- **Coursework:** evaluate, synthesise and attribute sources (ACRL, 2016).
+- **News:** investigate beyond the original page (Wineburg and McGrew, 2019).
+- **Messages:** verify unexpected messages using contact details you found independently (FTC).
+- **Shopping:** check sellers, read reviews critically, examine delivery and refund terms (FTC).
+- **Payments:** check recipients and requests, protect accounts (FTC).
+> **Student scenario:** search with specific keywords, evaluate credibility, verify AI outputs, cite and disclose AI help, and give editing access only to group members.
+> **Worker scenario:** confirm the sender, check data for missing values, duplicates and wrong units, use formulas accurately, remove customer details, and share only with authorised colleagues.
+**If ignored:** weak assignments, damaged academic integrity, misled management decisions and exposed confidential data.`]
+],
+sort:{q:"Which literacy does each task show most strongly?",cats:["Computer","Media","Data","AI"],items:[
+["Formatting a report in a word processor",0],["Spotting persuasion in a shampoo advert",1],["Checking a chart's scale and sample size",2],["Testing a chatbot's explanation against a journal",3],["Sorting files into named folders",0],["Asking why a news site chose that headline photo",1],["Questioning units in a sales table",2],["Knowing how a generative tool may be biased",3]]},
+quiz:[
+[0,"Which set of abilities best matches the course definition of digital literacy?",["Access, understand, evaluate, create and communicate","Install, configure, repair, upgrade and network","Read, write, count, memorise and recite accurately","Browse, stream, post, react and follow every day"],"The definition covers these five abilities, applied safely, ethically and effectively."],
+[0,"\"Can I judge it?\" refers to which part of digital literacy?",["Critical understanding","Operational ability","Ethical and social awareness","Technical troubleshooting"],"Use it = operational ability; judge it = critical understanding; use it responsibly = ethical and social awareness."],
+[1,"Which author is linked with \"mastering ideas, not keystrokes\"?",["Paul Gilster","George Siemens","Wan Ng","Sam Wineburg"],"Gilster (1997) moved attention from computer operation to understanding information."],
+[2,"A student checks a chart's units, sample and scale. Which literacy is this?",["Data literacy","Computer literacy","Media literacy","Socio-emotional literacy"],"Data literacy means interpreting and questioning data."],
+[3,"Which focus is matched with the 2000s in the evolution of digital literacy?",["Create and collaborate","Find and check","Participate safely","Use computers"],"1990s: find and check. 2000s: create and collaborate. 2010s: participate safely."],
+[3,"Each new stage of digital literacy replaces the skills of the earlier stage.",false,"Earlier skills remain essential. Each stage adds new responsibilities."],
+[4,"What does epistemology examine?",["Knowledge, evidence and grounds for belief","The history of computer hardware design","Ways to improve network speed and coverage","Rules for polite communication online"],"Epistemology asks how we know what we know."],
+[4,"In the six questions for a digital claim, what comes straight after \"Identify\"?",["Trace","Judge","Compare","Reconsider"],"Order: identify, trace, examine, compare, judge, reconsider."],
+[5,"What is lateral reading?",["Leaving a site to check its source and claims elsewhere","Reading a web page from top to bottom twice carefully","Skimming only the headings of a long web article","Judging a site by its layout, logo and domain name"],"Lateral readers open other sources to investigate the site and its claims."],
+[5,"In Wineburg and McGrew (2019), which group used lateral reading most successfully?",["Professional fact-checkers","University students","Historians","Web designers"],"Fact-checkers left the page and reached better-warranted conclusions."],
+[6,"Connectivism, which sees learning as connections in a network, was proposed by:",["Siemens (2005)","Eshet-Alkalai (2004)","Ng (2012)","Vuorikari et al. (2022)"],"Siemens (2005) proposed connectivism for changing digital environments."],
+[6,"Following relevant links while keeping your research focus is an example of:",["Branching literacy","Reproduction literacy","Photo-visual literacy","Socio-emotional literacy"],"Branching literacy is about navigating nonlinear information."],
+[6,"What are Ng's three dimensions of digital literacy?",["Technical, cognitive and social-emotional","Technical, financial and political","Access, skills and outcomes","Visual, branching and reproduction"],"Access, skills and outcomes are the digital divide dimensions in Topic 6."],
+[6,"High scores on Ng's self-perception measures prove that a person is digitally competent.",false,"Self-perception should not be treated as proof of demonstrated competence."]
+],
+written:[
+["Define digital literacy and explain its three connected questions, with one example.",["Definition: access, understand, evaluate, create and communicate information safely, ethically and effectively","Can I use it? Operational ability","Can I judge it? Critical understanding","Can I use it responsibly? Ethical and social awareness","A relevant example, such as checking a WhatsApp scholarship advert"],"Digital literacy is the ability to access, understand, evaluate, create and communicate information through digital technologies safely, ethically and effectively. It joins three questions. \"Can I use it?\" is operational ability, such as opening a scholarship link. \"Can I judge it?\" is critical understanding, such as checking the offer on the organisation's official website. \"Can I use it responsibly?\" is ethical and social awareness, such as not forwarding an unverified advert or giving unnecessary personal data."],
+["Discuss Eshet-Alkalai's five literacies, using a class presentation as your example.",["Photo-visual: interpret icons, images and charts","Reproduction: build an original synthesis with attribution","Branching: move between links without losing focus","Information: evaluate the quality of evidence","Socio-emotional: communicate respectfully in the group"],"Preparing a presentation looks simple but uses all five literacies. Branching literacy helps the student move through links while staying on topic. Information literacy helps them judge whether sources are valid. Photo-visual literacy lets them read charts and slide tools. Reproduction literacy lets them combine existing material into something original, with attribution. Socio-emotional literacy supports considerate discussion with group members. The framework shows the different abilities hidden inside one digital task."]
+]});
+TOPICS.push({
+title:"Information skills", short:"Information skills",
+blurb:"Finding, judging, organising and using information well.",
+take:"Information skills empower us to find, evaluate and use reliable information effectively, critically and ethically in a digital world.",
+notes:[
+["Concept and key process",`
+==Information skills== are practical abilities to recognise an information need, locate relevant material, judge its usefulness and apply it responsibly. They need both technical action and thoughtful judgement, and they apply to printed documents, digital platforms, conversations, images and databases.
+**The process:**
+1. ==Identify== the need
+2. ==Locate== sources
+3. ==Evaluate== credibility
+4. ==Organise== and manage
+5. ==Use== ethically
+> Reading a tenancy agreement: locate the clauses on deposit, maintenance and notice period, then ask what each one requires of you.`],
+["Related terms",`
+| Term | Meaning | Example |
+| ==Information need== | Gap between what we know and what we need to know | Finding which documents an application requires |
+| ==Information source== | Person, document, organisation or system providing information | A transport operator's timetable |
+| ==Information literacy== | Broader capacity to understand and use information critically and responsibly | Explaining why evidence is convincing |
+| ==Digital literacy== | Using digital technologies critically, effectively and safely | Navigating an online service |
+Information skills are the ==practical actions== through which information literacy is demonstrated.
+**Types of source:** academic (books, journals, databases), professional (reports, standards), online (trusted websites, open resources, AI tools).`],
+["Why information matters every day",`
+Information shapes our decisions, spending, time and relationships. Incomplete or misunderstood information causes avoidable mistakes.
+- Before travelling, check operating hours, transport schedules and entry requirements.
+- ITU (2025): about ==6 billion== Internet users in 2025, or ==74%== of the world.
+> **Comparing three Internet packages:** look at total cost, coverage, contract duration and cancellation conditions. Ask what you will pay, what you will receive and what you are agreeing to.`],
+["Issue 1: access is not understanding",`
+Being connected does not show that a person understands what they read. ==98.3%== of individuals in Malaysia used the Internet in 2025 (DOSM, 2026), but this measures use, not understanding.
+> Someone completes an online form smoothly but overlooks the ==eligibility conditions==. They had access, but not understanding.
+The path is ==access, then understanding, then participation==.`],
+["Issue 2: information overload",`
+==Information overload== happens when too many messages, documents and results make priorities hard to identify. Important details get buried under repeated or irrelevant material.
+**Manage it** by clarifying the task and selecting only what answers it.
+> From 30 messages about an event, extract the confirmed date, location, registration deadline and contact person.`],
+["Issue 3: misleading and out-of-context information",`
+Information may contain false claims, omitted details or outdated material. An ==authentic photograph== can still mislead when attached to the wrong event.
+**Check** the ==original date, location and surrounding explanation==.
+- ==58%== of respondents across surveyed markets worried about telling true from false online news (Reuters Institute, 2025).
+> A road-closure notice is circulating. Is it for this week, or from a previous year?`],
+["Issue 4: persuasive content",`
+Adverts may stress benefits and hide conditions. ==Sponsored recommendations== influence what people notice and believe. Examine the message's purpose and its supporting evidence.
+> "Only RM50 monthly" with a 12-month contract is ==RM600== before extra charges. Ask for the full cost, the conditions and the evidence.`],
+["Applying the skills: study and work",`
+- **Locate exactly what you need:** use contents pages, headings, indexes and search functions, for example to find a warranty period and exclusions.
+- **Study:** understand the topic rather than collect quotations. Match each claim to evidence that supports it. Compare a research article (methods), government report (official findings) and community account (experiences).
+- **Work:** ==retrieve== the approved procedure, ==confirm== its version and approval, then ==advise==.
+- About ==7 in 10== surveyed employers called analytical thinking essential in 2025 (WEF, 2025).
+**Five everyday habits:**
+1. Before deciding: identify what you need to know.
+2. Before accepting: examine the evidence and conditions.
+3. Before sharing: confirm accuracy and context.
+4. Before storing: make it identifiable and retrievable.
+5. Before acting: consider consequences and remaining uncertainty.`],
+["Link with digital literacy",`
+==Digital literacy enables action== (navigate, access, transact). ==Information skills guide action== (interpret, compare, select).
+- DigComp 2.2 has ==21 competencies in 5 areas==. The information and data literacy area has ==3==: searching, evaluating and managing information.
+- PISA 2022 (OECD, 2024): ==73%== of students said they easily find online learning resources, but only ==51%== said they easily evaluate information quality, a gap of ==22 percentage points==. These are self-reported, not tested.
+- Malaysia 2025: Internet use 98.3%, computer use ==81.5%== (DOSM, 2026).
+> Booking transport: digital literacy gets you through the platform. Information skills compare total fare, departure time, baggage and cancellation rules.
+! Finding digital information is easier than evaluating it.`]
+],
+sort:{q:"Which step of the information process is happening?",cats:["Identify","Locate","Evaluate","Organise","Use"],items:[
+["Working out which documents a visa application needs",0],["Searching a journal database with keywords",1],["Checking the author, date and evidence",2],["Saving articles in labelled folders",3],["Citing a report in your assignment",4],["Using an index to find the warranty page",1],["Asking whether a road notice is from this year",2],["Naming files so you can find them again",3]]},
+quiz:[
+[0,"What is the correct order of the information skills process?",["Identify, locate, evaluate, organise, use","Locate, identify, use, evaluate, organise","Identify, evaluate, locate, use, organise","Organise, locate, identify, evaluate, use"],"You must know the need before you locate, and evaluate before you use."],
+[1,"An information need is best described as:",["The gap between what we know and need to know","A document or person that supplies some facts","The total amount of data stored on a device","A request from a lecturer to submit homework"],"A document or person that supplies information is an information source."],
+[1,"How do information skills relate to information literacy?",["They are the practical actions that demonstrate it","They are an older name for exactly the same thing","They only matter when no computer is available","They replace it once a person learns to use AI"],"Information literacy is the broader capacity; skills are how it shows in practice."],
+[3,"Malaysia's 98.3% Internet use figure shows that 98.3% of people understand online information.",false,"It measures use, not understanding. Access and competence must be assessed separately."],
+[3,"A user submits an online form but misses the eligibility conditions. What was missing?",["Understanding","Internet access","A suitable device","An email account"],"They could open and navigate the form, but did not interpret its requirements."],
+[4,"What is the best first step for managing information overload?",["Clarify the task and select what answers it","Save every message in case it is useful later","Reply to all messages in the order received","Search again with broader terms to see more"],"Clarifying the task lets you filter out repeated and irrelevant material."],
+[5,"Why can a genuine photograph still be misleading?",["It may be attached to the wrong event","It may have a low screen resolution","It may be stored in the wrong format","It may be too large to share online"],"Authentic images mislead when the date, place or explanation is wrong."],
+[5,"Which three things should you check about a circulating notice?",["Original date, location and surrounding explanation","Font, colours and the size of the logo used on it","Number of likes, shares and positive comments","File type, file size and the device that sent it"],"Context decides whether the notice applies now and here."],
+[6,"An offer says \"only RM50 monthly\" on a 12-month contract. What is the base cost?",["RM600","RM500","RM50","RM720"],"RM50 x 12 = RM600, before any additional charges."],
+[7,"In the workplace example, what comes between \"retrieve\" and \"advise\"?",["Confirm the version and approval status","Send the draft to all ten colleagues","Rewrite the procedure in your own words","Delete the approved copy to save space"],"Retrieve, confirm, advise. This avoids advice based on outdated drafts."],
+[8,"In PISA 2022, what share of students reported easily evaluating online information quality?",["51%","73%","58%","81.5%"],"73% found it easy to find resources; only 51% found it easy to evaluate quality."],
+[8,"Which three competencies are in DigComp's information and data literacy area?",["Searching, evaluating and managing","Creating, sharing and publishing","Coding, testing and deploying","Reading, writing and speaking"],"DigComp 2.2 has 21 competencies in 5 areas; three belong to this one."],
+[8,"Digital literacy enables action, while information skills guide action.",true,"Digital literacy gets you through the platform; information skills help you choose well."]
+],
+written:[
+["Explain two issues in information use and suggest how information skills can address each.",["Names two issues, such as overload, misleading content, persuasive content, or access without understanding","Explains the consequence of each issue","Gives a matching solution for each","Uses a specific example"],"Information overload occurs when too many messages make priorities hard to see, so deadlines may be missed. Information skills help by clarifying the task and extracting only what is needed, such as the date, location, deadline and contact person from 30 event messages. Misleading or out-of-context information is a second issue: a real road-closure notice from a previous year could make people change plans unnecessarily. Checking the original date, location and surrounding explanation before sharing prevents this."],
+["\"Finding information is easier than evaluating it.\" Discuss with evidence.",["Difference between accessing and evaluating","PISA 2022 figures: 73% and 51%","States that the figures are self-reported","Example, such as an infographic whose dataset must be checked","Implication for digital literacy education"],"Digital tools make information easy to reach, but judging it takes authorship, evidence, date and context checks. PISA 2022 supports this: 73% of students reported easily finding online learning resources, while 51% reported easily evaluating quality, a 22-point gap. These are self-reports, not test results. For example, a student can download an infographic in seconds but must trace its original dataset before using it. Digital literacy education should therefore teach source judgement alongside navigation."]
+]});
+
+TOPICS.push({
+title:"Digital literacy tools", short:"Digital tools",
+blurb:"The web, cloud, apps, social media, LMS and supporting tools.",
+take:"Choose the right tool, verify the output and act responsibly.",
+notes:[
+["Tools and competence",`
+Digital literacy tools help people find information, communicate, create, learn, organise work and solve problems. Their value depends on ==how appropriately and responsibly== people use them. Digital competence combines ==knowledge, skills and attitudes==.
+> Student A copies the first search result. Student B checks the author, date, evidence and relevance. The tool is identical, but the quality of work differs.
+| Tool | Main role |
+| ==World Wide Web== | Access interconnected online resources |
+| ==Cloud computing== | Provide computing resources over a network |
+| ==Web apps== | Perform tasks through a browser |
+| ==Social media== | Publish, interact and build networks |
+| ==LMS== | Organise teaching, learning and assessment |
+| ==Mobile apps== | Perform tasks on portable devices |
+| ==Other tools== | Support specialised tasks (references, data, security) |
+Categories overlap: a cloud-hosted LMS can have both a browser interface and a mobile app.`],
+["World Wide Web and searching",`
+- The ==Internet== is the network infrastructure. The ==Web== is a system of interconnected resources accessed through it.
+- A ==browser== (Chrome) displays web content. A ==search engine== (Google Search) helps discover indexed content.
+- ==Tim Berners-Lee== invented the Web at ==CERN in 1989== to improve information sharing among scientists.
+**Search operators:**
+| Operator | Use | Example |
+| ==" "== | Exact phrase | "digital literacy" |
+| ==site:== | One website or domain | site:unesco.org |
+| ==filetype:== | One document format | filetype:pdf |
+Start with a clear need, then keywords, synonyms, geographical scope and dates. A search result is a lead to investigate; ==its ranking does not prove reliability==.
+Effective participation needs affordable connectivity, suitable devices, accessible content and relevant skills. ITU's 2025 estimate: 6 billion online, 2.2 billion offline.`],
+["Evaluating web information",`
+Six checks:
+- ==Authority==: who created it, and what expertise do they have?
+- ==Evidence==: are claims supported by identifiable data or research?
+- ==Currency==: is it recent enough for the question?
+- ==Purpose==: is it informing, selling, persuading or entertaining?
+- ==Context==: does it apply to this population and situation?
+- ==Corroboration==: can independent sources confirm it?
+> A site says its app "doubles student achievement". Find the original study and examine the sample, comparison group, outcome measure and funding.`],
+["Cloud computing",`
+On-demand network access to shared computing resources such as storage, applications, processing power and servers.
+**Five essential characteristics:** ==on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service==.
+| Model | You receive | Example |
+| ==SaaS== | Provider-managed applications | Online office suite (most student use) |
+| ==PaaS== | Environment to develop and deploy applications | Building a student project app |
+| ==IaaS== | Virtual servers and storage | Hosting a research system |
+From SaaS to IaaS, ==technical control and management responsibility both increase==.
+**Collaboration:** use one shared document, set permissions (==viewer, commenter, editor==), agree roles, use comments and version history, and check the final version.
+**Judgement:** a broad link can expose a file. Restrict access, plan for account closure, and test recovery. ==Synchronisation, version history and independent backup== are different things.
+! Before sharing, ask who needs this information and what they should be able to do with it.`],
+["Web apps",`
+Web apps perform tasks through web technologies: editing documents, collecting responses, designing or managing projects. They reduce separate installation but depend on accounts, connectivity, browser compatibility and service availability. Some ==progressive web apps== can be installed or work offline.
+**Choosing one:** define the task, then check functions, accessibility, compatibility, data handling, ==export formats==, cost and institutional approval. A popular app may still be unsuitable.
+Automation can hide errors: forms can ask misleading questions, spreadsheets calculate correctly from ==wrong input==, and charts can persuade with poor comparisons.
+> "Do you agree that our excellent service improves your learning?" is a ==biased question==. Ask respondents to evaluate a specific aspect instead.`],
+["Social media",`
+Lets users create content, interact and build networks. It supports professional learning, public awareness and community discussion. Posts should separate evidence, opinion and promotion, and success means understanding or action, not only views and likes.
+- ==Visibility does not establish credibility.== Find the original source, and separate popularity from expertise.
+- Verify identities and urgent requests through an ==independently located== contact.
+- Get consent before publishing others' information, and correct errors clearly.
+- Pew: ==53% of US adults== at least sometimes got news from social media in 2025. This is not a finding about Malaysian students.
+- FTC (2023): ==US$2.7 billion== in reported losses from scams starting on social media since 2021. This is not a global total.`],
+["Learning management systems",`
+An ==LMS== organises delivery and learning: resources, assignments, discussion, quizzes, feedback and progress tracking.
+**Workflow:** read brief, check rubric, submit file, review feedback.
+**Submitting:** check format, size and deadline; open the uploaded file; confirm any final action; keep the confirmation.
+> In Moodle a file can stay ==Draft (not submitted)==. Make sure it says ==Submitted for grading==.
+**Analytics:** opening a reading does not prove understanding. ==Activity does not prove learning.== Assessment and feedback give additional evidence.`],
+["Mobile apps",`
+Useful at the point of need: reading, communicating, navigating and capturing documents. Suitability depends on ==screen size, connectivity, battery life and available functions==. Plan how captured files are named, checked and transferred.
+**Permissions:** match access to purpose, review after installation, choose narrower settings, and consider other people's data on the device.
+> A scanning app needs the ==camera==. Ask why it also wants contacts or continuous location.`],
+["Supporting tools",`
+- ==Reference managers== (Zotero): collect, organise and cite. Check imported names, dates and titles, and read the source first.
+- ==Spreadsheets==: tables, formulas, charts. Check missing values, duplicates, units, dates and formulas.
+- ==Accessibility tools==: captions, screen readers, text-to-speech, magnification.
+- ==Security tools==: password managers and multifactor authentication (MFA).
+- ==AI tools==: brainstorm, explain and draft within course rules. Check claims and references, protect confidential information, stay responsible for the work.
+**Whole task example:** search engine, reference manager, cloud document, mobile app, spreadsheet, presentation tool, then LMS.
+! For application questions, say what you did, how you checked it, and why the tool was appropriate.`]
+],
+sort:{q:"Sort each example into its cloud service model.",cats:["SaaS","PaaS","IaaS"],items:[
+["Editing an essay in an online office suite",0],["Renting virtual servers",2],["A platform for deploying a student-built app",1],["Reading email in a browser",0],["Renting raw virtual storage for a research system",2],["A managed environment for developing applications",1],["Provider manages the whole application",0],["Greatest technical control for the customer",2]]},
+quiz:[
+[0,"Two students use the same search engine but produce different quality work. Why?",["Value depends on how responsibly people use a tool","Search engines give better results to top students","One of the students must have had a faster laptop","The tool works properly only for the first person"],"Student B checked author, date, evidence and relevance."],
+[1,"Which statement about the Internet and the Web is correct?",["The Internet is infrastructure; the Web is linked resources","The Web is infrastructure; the Internet is a set of pages","They are two names for exactly the same global system","The Internet is a browser; the Web is a search engine"],"The Web runs on top of the Internet."],
+[1,"Which search limits results to PDF files from DOSM's website?",["site:dosm.gov.my filetype:pdf","\"dosm.gov.my\" \"pdf\" only","filetype:dosm.gov.my site:pdf","find:dosm.gov.my format=pdf"],"site: focuses on a domain; filetype: selects a document format."],
+[1,"The top-ranked search result is the most reliable source.",false,"A result is a lead to investigate. Ranking does not establish reliability."],
+[2,"\"Is this page informing, selling or persuading?\" tests which criterion?",["Purpose","Currency","Authority","Corroboration"],"Purpose asks why the page exists."],
+[3,"Which is one of the five essential characteristics of cloud computing?",["Rapid elasticity","Permanent free storage","Automatic citation","Unlimited bandwidth"],"The five: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service."],
+[3,"Moving from SaaS to IaaS, what happens to the customer's responsibility?",["It increases, along with technical control","It decreases, while technical control rises","It stays the same across all three models","It disappears because the provider runs it all"],"Greater technical control brings greater management responsibility."],
+[3,"A reviewer should give feedback without changing the text. Which permission fits?",["Commenter","Editor","Owner","Viewer"],"A viewer cannot leave feedback; an editor could change the text."],
+[4,"Which should you check before committing substantial work to a web app?",["Whether the work can be exported in usable formats","Whether the app has the largest number of downloads","Whether the app's home page has an attractive design","Whether friends have posted about the app recently"],"Export options, cost and restrictions matter; popularity does not prove fit."],
+[5,"A viral post says classes are cancelled. What should students do first?",["Check the university's official channel","Share it quickly so classmates know","Count how many people have shared it","Ask the person who posted to confirm it"],"A widely shared claim needs the same evidence checks as any other."],
+[6,"In Moodle, an assignment shows \"Draft (not submitted)\". What does this mean?",["The file is uploaded but may not be handed in for grading","The lecturer has marked the work and returned a draft","The file is too large and has been removed by the system","The assignment has been graded and is ready to view"],"Confirm that the status changes to Submitted for grading."],
+[6,"LMS records showing a student opened every resource prove the student understood them.",false,"Activity does not prove learning. Assessment and feedback give additional evidence."],
+[7,"A document-scanning app asks for contacts and constant location. What is the best response?",["Question the request, since scanning needs only the camera","Accept it, since every app needs all these permissions","Accept it, then uninstall the app after a single use","Ignore it, since permissions do not affect any data"],"Match each permission to the app's purpose."],
+[8,"Which tool is designed to collect, organise and cite research sources?",["Zotero","Moodle","Chrome","A password manager"],"Zotero is a reference manager. Still check imported details."]
+],
+written:[
+["Differentiate SaaS, PaaS and IaaS, with an example of each.",["SaaS: provider-managed applications","PaaS: environment for developing and deploying","IaaS: virtual servers and storage","One example for each","Control and responsibility increase from SaaS to IaaS"],"SaaS gives users finished applications managed by the provider, such as an online office suite. PaaS gives an environment for developing and deploying applications, such as a platform for a student project app. IaaS gives computing resources such as virtual servers and storage, for example to host a research system. Moving from SaaS to IaaS, the customer gains technical control but also takes on more management responsibility."],
+["Your group must write an evidence-based report. Recommend five tools and one check for each.",["Search engine: verify relevance and source","Reference manager: check imported records","Cloud document: set permissions and roles","Spreadsheet: check values and formulas","LMS: confirm the submission status"],"We would use a search engine to find sources, checking authority, evidence and date. Zotero would organise references, and we would check names, dates and titles against the originals. A cloud document would hold one shared draft, with editing access only for members. A spreadsheet would analyse survey data after checking missing values, duplicates and formulas. Finally the LMS would receive the report, and we would open the uploaded file and confirm it says Submitted for grading. Each tool matches one stage, and each check protects the quality of the output."]
+]});
+TOPICS.push({
+title:"Governing policies", short:"Governing policies",
+blurb:"Privacy, piracy, net neutrality, data protection and digital trust.",
+take:"Apply policies when collecting, accessing, creating, sharing and evaluating digital information.",
+notes:[
+["Governance and why it matters",`
+Digital governing policies are the ==laws, institutional rules, standards and procedures== that direct how digital technologies and information are managed.
+| Level | Effect | Example |
+| ==Legislation== | Creates legal obligations | Malaysia's data protection law |
+| ==Institutional policy== | Sets organisational expectations | University acceptable-use policy |
+| ==Voluntary framework== | Guides practice | NIST Cybersecurity Framework 2.0 |
+Governance requires ==accountability==: someone establishes responsibilities, monitors compliance and responds to problems.
+**Awareness is not behaviour.** Cisco (2024) surveyed 2,600+ consumers in 12 countries: ==53%== knew their national privacy laws. Among generative AI users, ==37%== had entered health information, while ==84%== worried about their data becoming public.
+! Those are group figures. They do not prove the same individuals both worried and disclosed.`],
+["Privacy",`
+==Privacy== concerns people's interests in how information about them is collected, interpreted, shared and used. It covers visibility, personal boundaries and context.
+- ==Security does not settle every privacy issue.== A database can be safe from hackers while collecting too much or using data in unexpected ways.
+- Digital footprints include what you post and what your activity generates: browsing, viewing, clicking. Not posting does not remove the risk.
+- FTC (2024) examined ==nine== social media and streaming companies: extensive collection, inadequate retention practices, limited user control.
+- ==Dark patterns== (FTC, 2022) are designs that obscure choices or steer users into sharing more data.
+> Phone numbers collected for an attendance form are later used for promotional messages. The data may be secure, but it was used outside its original purpose.
+**You can check:** app permissions, advertising settings, connected accounts, tracking controls.`],
+["Piracy and copyright",`
+==Digital piracy== is unauthorised copying, distribution or making available of copyright-protected material. In Malaysia the ==Copyright Act 1987== protects rights and also provides exceptions.
+- Buying access does not necessarily give ==redistribution rights==.
+- ==Attribution alone does not authorise copying.==
+- Available online does not mean free to reuse.
+**Why piracy persists:** convenience, affordability, lawful availability, awareness. EUIPO (2024): about ==10== accesses per internet user per month in the EU in 2023, about ==half== involving TV content.
+**Creative Commons conditions:**
+| Code | Meaning |
+| ==BY== | Credit the creator |
+| ==NC== | Limits commercial use |
+| ==SA== | Governs licensing of shared adaptations |
+| ==ND== | Restricts sharing adapted material |
+**Lawful alternatives:** open educational resources, authorised subscriptions, public-domain works, openly licensed materials.`],
+["Net neutrality",`
+==Net neutrality== is about fair treatment of internet traffic.
+==Zero-rating== means traffic from selected apps does not count towards a user's data allowance. It is cheaper for users in the short term but can affect ==choice and competition==.
+> A student watches a zero-rated video service but avoids an independent learning site that uses paid data.
+- Gegenhuber et al. tested ==4 applications, 7 European mobile operators== in ==300+ experiments== and found potentially problematic behaviour at almost all operators.
+- BEREC: EU rules allow limited exceptions, including ==security== and ==exceptional congestion management==.
+**Four critical questions:** ==justification== (why needed?), ==proportionality== (limited to what is necessary?), ==transparency== (clearly explained?), ==comparable treatment== (is similar traffic treated alike?).`],
+["Data protection and the PDPA",`
+==Data protection== is the rules and safeguards for processing personal information. Malaysia's ==Personal Data Protection Act 2010 (PDPA)== generally applies to personal data in ==commercial transactions==. The Federal and State Governments are excluded.
+**Seven principles:**
+1. ==General==: collect relevant data for a lawful purpose, with consent where required.
+2. ==Notice and Choice==: explain the purpose and the choices available.
+3. ==Disclosure==: share only for permitted purposes and recipients.
+4. ==Security==: restrict access and protect data.
+5. ==Retention==: set a deletion schedule; do not keep data unnecessarily.
+6. ==Data Integrity==: keep data accurate, complete and up to date.
+7. ==Access==: let people access and correct their data.
+! A published privacy statement alone does not prove compliance. Before a legal claim, identify the organisation, the activity and the applicable rules.`],
+["Breaches and response",`
+IBM (2024) studied ==604 organisations==: average breach cost ==US$4.88 million==. This is a sample average, not the cost of every incident.
+**Response:** set up reporting channels, contain exposure, investigate, support affected people, and check applicable requirements. The Commissioner issued 2025 circulars and guidelines on breach notification and Data Protection Officers.
+**NIST CSF 2.0 functions:** ==Govern, Identify, Protect, Detect, Respond, Recover==.`],
+["Digital trust",`
+World Economic Forum (2022): ==digital trust== is individuals' expectation that digital services, technologies and their providers will ==protect stakeholder interests and uphold societal values==.
+**Assess separately:** security, privacy, transparency, fairness, reliability, challenge and remedy.
+> A learning platform works reliably but explains student monitoring poorly. It is reliable, but not transparent.
+**Misplaced confidence:** FTC reported US fraud losses above ==US$12.5 billion== in 2024, up ==25%== on 2023, across all fraud categories.
+**Verify independently:** find the official website yourself, use established channels, and never rely on contact details in the suspicious message.`],
+["Applying the five policies",`
+| Policy | Information professional | Student |
+| Privacy | Keep borrowing histories confidential | Get permission before sharing classmates' photos or messages |
+| Piracy | Check licences before distributing resources | Use authorised software and legal readings |
+| Net neutrality | Assess whether packages favour platforms | Compare data plans for access to LMS and databases |
+| Data protection | Collect only necessary data; follow retention rules | Store consent forms securely; remove identifiers |
+| Digital trust | Verify suppliers; offer complaint channels | Verify scholarship messages and AI claims |`]
+],
+sort:{q:"Which policy area does each situation belong to?",cats:["Privacy","Piracy","Net neutrality","Data protection","Digital trust"],items:[
+["Uploading a purchased e-textbook to a public group",1],["One video app does not use up your data allowance",2],["A company sets a deletion schedule for customer records",3],["Checking whether a scholarship message is genuine",4],["Posting a classmate's photo without asking",0],["Letting customers correct their stored details",3],["An operator slows a rival's streaming service",2],["Copying films without permission",1]]},
+quiz:[
+[0,"Which level of governance creates legal obligations?",["Legislation","Institutional policy","Voluntary framework","Community guideline"],"Institutional policies set expectations; voluntary frameworks guide practice."],
+[0,"In Cisco's 2024 survey, what share of consumers knew their national privacy laws?",["53%","37%","84%","25%"],"37% of generative AI users entered health information; 84% were concerned about data becoming public."],
+[1,"If an app's database is secure from hackers, there is no privacy problem.",false,"It may still collect too much data or use it in unexpected ways."],
+[1,"What are dark patterns?",["Designs that steer users into sharing more data","Hidden servers used to store stolen passwords","Screen themes that reduce eye strain at night","Encrypted messages sent between two devices"],"FTC (2022) describes interfaces that obscure choices or make privacy options hard to find."],
+[2,"A student uploads a purchased e-textbook to a public group and credits the author. This is:",["Still unauthorised, as credit is not permission","Allowed, because the author has been credited","Allowed, because the student paid for the book","Allowed, because it is shared for education only"],"Buying access does not give redistribution rights, and attribution does not authorise copying."],
+[2,"Which Creative Commons condition restricts sharing adapted versions?",["ND","BY","NC","SA"],"ND = NoDerivatives. SA governs how adaptations are licensed."],
+[3,"What is zero-rating?",["Selected apps do not count towards the data allowance","All internet traffic is slowed down at peak periods","Websites are ranked from zero to ten for their safety","A user pays nothing for a phone on a long contract"],"It can lower cost but influence which platforms people choose."],
+[3,"\"Is the measure limited to what is necessary?\" is a question about:",["Proportionality","Transparency","Justification","Comparable treatment"],"Justification asks why it is needed; transparency asks if it is explained."],
+[4,"Malaysia's PDPA 2010 generally applies to personal data in:",["Commercial transactions","Federal Government records","State Government records","Family conversations"],"Federal and State Governments are excluded from the Act's application."],
+[4,"Setting a schedule to delete old customer records applies which PDPA principle?",["Retention","Disclosure","Data Integrity","Notice and Choice"],"Retention avoids keeping identifiable records longer than needed."],
+[4,"Keeping personal records accurate, complete and up to date is the principle of:",["Data Integrity","Security","General","Disclosure"],"Security protects data; integrity keeps it correct."],
+[5,"Which function was included in NIST CSF 2.0 to stress leadership and organisational decisions?",["Govern","Recover","Detect","Protect"],"The six functions: Govern, Identify, Protect, Detect, Respond, Recover."],
+[6,"A platform works well but does not explain how it monitors students. Which trust foundation is weak?",["Transparency","Reliability","Security","Remedy"],"Assess each foundation of digital trust separately."],
+[6,"How should you verify a suspicious scholarship message?",["Find the organisation's official site yourself","Call the phone number given in the message","Check that the university logo looks correct","Reply and ask the sender to confirm identity"],"Do not rely on details supplied in the suspicious message."]
+],
+written:[
+["List and briefly explain the seven principles of Malaysia's PDPA 2010.",["General","Notice and Choice","Disclosure","Security","Retention","Data Integrity","Access"],"General: collect relevant data for a lawful purpose with consent where required. Notice and Choice: tell people the purpose and their choices. Disclosure: share only for permitted purposes and recipients. Security: protect data and restrict access. Retention: do not keep it longer than needed. Data Integrity: keep it accurate, complete and up to date. Access: let people view and correct their data, subject to applicable rules."],
+["Explain why security and privacy are not the same, using an example.",["Security: protecting data from unauthorised access","Privacy: how data is collected, interpreted, shared and used","A system can be secure yet invade privacy","Example such as an attendance form","Suggested good practice"],"Security protects information from unauthorised access. Privacy concerns whether information is collected, shared and used in ways people expect. A system can be secure and still harm privacy. For example, students give phone numbers for attendance confirmation, and the organiser stores them safely but later sends promotions. No hacker was involved, yet the data was used outside its purpose. Organisations should collect only what is needed, explain the purpose, and respect it."],
+["Discuss one benefit and one concern of zero-rating for students.",["Defines zero-rating","Benefit: cheaper access to certain services","Concern: less choice and unequal competition","Student example","A critical question or recommendation"],"Zero-rating means traffic from selected apps does not count towards a data allowance. The benefit is affordability: a student with limited data can use those services at lower cost. The concern is choice and competition: the student may avoid an independent learning website because it uses paid data, so selected platforms gain an advantage. Students should compare the whole package, including data limits and excluded activities, and ask whether the provider can justify the different treatment."]
+]});
+
+TOPICS.push({
+title:"Digital citizenship", short:"Digital citizenship",
+blurb:"Rights, identity, netiquette, security and ethical participation.",
+take:"Participate safely, critically, ethically and inclusively in digital environments.",
+notes:[
+["Meaning and core principles",`
+==Digital citizenship== is using the internet ==responsibly and ethically==: participating responsibly, critically, respectfully and inclusively, aware of how our behaviour affects others. ==Netiquette== is the norms of polite, responsible online communication.
+| Principle | What it looks like |
+| ==Be safe== | Protect personal data, use two-factor authentication, watch for phishing, verify senders |
+| ==Be respectful== | Show empathy, remember the person behind the screen, reread before posting, ask permission before sharing |
+| ==Be informed== | Know that algorithms shape your feed, question confirmation bias, check source and date |
+Six areas: access and inclusion, respectful interaction, identity and reputation, privacy and security, critical and ethical use, participation and wellbeing.`],
+["Rights and responsibilities",`
+| Rights | Responsibilities |
+| ==Privacy== | Respect others |
+| ==Expression== | Protect confidential information |
+| ==Access to information== | Acknowledge creators |
+| ==Participation== | Follow appropriate policies |
+Legal protection varies across jurisdictions. Before acting, ask if it is ==accurate, authorised, fair or potentially harmful==.
+> A library supports access to information while protecting borrowing histories. A public enquiry does not justify revealing another user's reading interests.
+**Civic participation online:** public consultations, discussing local services, reporting accessibility problems. Be aware of whose voices are missing.`],
+["Access, equity and inclusive design",`
+- ==Digital access== is being able to connect with and use digital services.
+- ==Equity== recognises that people need different forms of support to benefit.
+Devices and connectivity alone are not enough. Affordability, language, disability, confidence, skills and service design also matter.
+> A university's online application system adds a mobile-friendly interface, clear instructions, low-bandwidth options and an ==assisted submission route==.
+**Inclusive design:** clear language, descriptive links, captions, accessible documents, keyboard navigation, readable layouts, and testing with diverse users. Plan inclusion from the start rather than waiting for individual requests.`],
+["Digital footprint, identity and reputation",`
+A ==digital footprint== is the traces associated with a person's online activities.
+| ==Active== | ==Passive== |
+| Traces you create on purpose, such as posts | Usage logs and browsing information |
+Deleting a post may reduce exposure but does not remove every copy: screenshots and redistribution remain.
+- ==Online persona==: the identity presented through profiles, images, language and activities. Selective presentation is normal; ==inventing qualifications== is not.
+- ==Digital reputation==: built by what you publish and how others interpret it. Privacy settings help but ==cannot guarantee confidentiality==.
+> An intern posts a photo celebrating an archive project. An open personnel file is visible behind them, so confidential information is exposed.`],
+["Netiquette, conflict and cyberbullying",`
+**Good messages:** clear purpose, suitable tone, relevant information, respectful language, checked recipients, meaningful subject line. Humour, abbreviations and capitals are easily misunderstood.
+**Conflict:** discuss ==ideas, not individuals==; use evidence; do not respond when frustrated; pause or move to an appropriate channel. Moderators apply rules consistently and separate disagreement from harassment.
+**==Cyberbullying==:** repeated humiliation, exclusion, impersonation, threats or unwanted sharing of personal content.
+**A responsible bystander** ==does not amplify== the material, ==supports== the person, ==reports== it, and preserves evidence securely.`],
+["Digital wellbeing",`
+==Digital wellbeing== is keeping a manageable relationship with technology. Notifications, social comparison and pressure to be always available disrupt concentration and rest. ==Fear of missing out (FOMO)== encourages repeated checking.
+**Habits:** planned breaks, notification controls, realistic availability, reflecting on whether online activity supports your priorities.
+> A workplace schedules routine messages for working hours, while genuine incidents follow an agreed ==escalation process==.`],
+["Privacy, cookies and security",`
+**Responsible handling:** clear purpose and authority, collect only what is necessary, explain uses, restrict access, follow retention rules. Combined details can reveal identity.
+**==Cookies==** are small pieces of data stored by websites through a browser. Some keep you signed in; others support analytics or advertising. Combined activity data supports ==profiling==.
+**Security habits:**
+- Keep browsers, systems and apps updated; use approved sources.
+- Use long, unique passwords, a password manager and ==MFA==, ideally phishing-resistant.
+- Never approve unexpected authentication requests.
+- ==HTTPS== protects the connection but ==does not prove a site is trustworthy==.
+**==Phishing==** uses deceptive messages to get information, money or access. **==Social engineering==** exploits trust, urgency, fear or authority through email, messages, calls or impersonation. Check through contact details you found independently.
+> A caller claiming to be a director demands administrator access urgently. Follow the identity-verification procedure anyway.`],
+["Information literacy and algorithms",`
+- ==Misinformation==: false or inaccurate information shared ==without intending to deceive==.
+- ==Disinformation==: ==deliberate== deception.
+- ==Deepfakes==: synthetic or manipulated media that can impersonate people or events. Check provenance, context and independent corroboration. Visual oddities and detection tools are not definitive.
+- ==Echo chambers==: communities repeatedly reinforce similar views. Recommendation systems use past activity, relationships and predicted engagement.
+**Counter this** by examining original evidence, consulting diverse credible sources and questioning your own preferences.
+**Searching:** define the need, find key concepts and alternatives, use quotation marks and filters, use Boolean operators, refine and record.`],
+["Copyright, plagiarism, AI and law",`
+- Check ownership, licence, permission and exceptions before reuse. Naming the photographer does not authorise reuse.
+- In Malaysia, use ==fair dealing== under the Copyright Act, not the United States idea of fair use.
+- ==Plagiarism==: presenting another person's words, ideas or work without acknowledgement.
+- **AI use:** follow policy, disclose, verify claims and references. Acknowledging AI ==does not replace citing real sources== or make prohibited help acceptable. UNESCO supports a ==human-centred== approach.
+- **Legal risks:** defamation, threats, unlawful disclosure, copyright infringement, prohibited content. Organisational policy does not replace the law.
+> An archivist uses an approved AI tool on non-confidential material, checks names, dates and terms, records the assistance, and stays responsible for the final text.`]
+],
+sort:{q:"Active footprint, passive footprint, or neither?",cats:["Active","Passive","Not a footprint"],items:[
+["Posting a photo on Instagram",0],["Website usage logs",1],["Writing a product review",0],["Browsing information collected by cookies",1],["Reading a printed book at home",2],["Commenting on a news article",0],["Records of pages you viewed",1],["A face-to-face chat with no devices",2]]},
+quiz:[
+[0,"What are the three core principles of digital citizenship?",["Be safe, be respectful, be informed","Be fast, be visible, be connected","Be private, be silent, be anonymous","Be creative, be popular, be original"],"These three principles guide responsible online activity."],
+[0,"Norms of polite and responsible online communication are called:",["Netiquette","Net neutrality","Phishing","Profiling"],"Net neutrality is about the treatment of internet traffic."],
+[1,"A library user asks what books a neighbour has borrowed. The librarian should:",["Refuse, because borrowing histories are confidential","Tell them, because access to information is a right","Tell them, provided the neighbour is a close friend","Post it, so that every library user has equal access"],"Support access to information while protecting other users' privacy."],
+[2,"Equity in digital access means:",["Giving people the different support they need","Giving everyone exactly the same laptop model","Letting only skilled users apply for services","Moving all public services online at one time"],"People need different forms of support to benefit meaningfully."],
+[3,"Which is a passive digital trace?",["Usage logs","A blog post","A comment","A profile bio"],"Passive traces are generated by activity rather than published on purpose."],
+[3,"Deleting a post guarantees that all copies are gone.",false,"Screenshots, archives and redistribution can persist."],
+[4,"What should a responsible bystander to cyberbullying do?",["Support the person, report it and avoid sharing it","Share the post widely so others can judge the bully","Reply with insults so the bully feels the same pain","Ignore it, because only the victim can report abuse"],"Avoid amplifying harm, support the person, use reporting channels, keep evidence securely."],
+[5,"FOMO affects digital wellbeing mainly by encouraging:",["Repeated checking","Stronger passwords","Careful citation","Planned breaks"],"Fear of missing out drives constant checking, which disrupts focus and rest."],
+[6,"A website uses HTTPS. What does this tell you?",["The connection is protected","The owner is trustworthy","The content is accurate","The site has no cookies"],"HTTPS protects the connection but does not prove the site is trustworthy."],
+[6,"You receive a login approval request you did not start. You should:",["Reject it and report it","Approve it to clear the alert","Approve it, then change nothing","Share the code with a colleague"],"An unexpected prompt may mean someone is trying to get into the account."],
+[6,"Tricking people through urgency, fear or authority is called:",["Social engineering","Data integrity","Zero-rating","Moderation"],"Phishing is one form of social engineering."],
+[7,"What separates disinformation from misinformation?",["Intent to deceive","Use of images","Number of shares","Length of the post"],"Misinformation is shared without intent to deceive; disinformation is deliberate."],
+[7,"How should a suspected deepfake be assessed?",["Check provenance, context and corroboration","Trust one automated detection tool's result","Look only for strange hands or odd lighting","Accept it if a friend you trust has shared it"],"Visual oddities and detection tools alone are not definitive."],
+[8,"Which copyright concept should Malaysian students use?",["Fair dealing","Fair use","Free use","Open use"],"Fair use is a United States concept. Malaysia's Copyright Act provides for fair dealing."],
+[8,"Stating that you used AI removes the need to cite genuine sources.",false,"AI disclosure does not replace citations or make prohibited assistance acceptable."]
+],
+written:[
+["Explain the difference between active and passive digital footprints and why they matter for reputation.",["Defines digital footprint","Active: deliberately created, with example","Passive: logs and browsing data, with example","Traces persist even after deletion","Link to reputation or opportunities"],"A digital footprint is the set of traces associated with a person's online activities. Active footprints are created deliberately, such as posts and comments. Passive footprints are generated by activity, such as usage logs and browsing information. Both matter because traces can persist through screenshots and redistribution even after deletion. Public posts can affect professional relationships and opportunities, so students should review profiles, correct errors, get permission before sharing others' details, and think before posting."],
+["An intern posts a workplace photo with an open personnel file in the background. Analyse the issue and recommend actions.",["Identifies exposure of confidential information","Links to privacy, authorisation and reputation","Privacy settings do not guarantee confidentiality","Immediate action: remove and report","Prevention: check images, policy, training"],"The post exposes confidential employee information without authorisation, even though the intern meant no harm. It breaches confidentiality, may harm the employee, and damages the reputation of both the intern and the organisation. A private account would not solve it, because others can copy the image. The intern should remove the photo and report it to the supervisor so the exposure can be assessed. To prevent it happening again, staff should check backgrounds, get permission before posting, and be trained in information-handling policy."]
+]});
+TOPICS.push({
+title:"Digital divide", short:"Digital divide",
+blurb:"Who is left out, why, with what effect, and how to close the gap.",
+take:"Connectivity alone is not enough. Enable meaningful, affordable and inclusive digital participation.",
+notes:[
+["Definitions",`
+The ==digital divide== is inequality in digital ==access, skills, use and tangible benefits==.
+| Perspective | Focus |
+| ==Physical access== (Awati and Hanna, 2024; OECD, 2023) | Regions and groups with ICT versus those with restricted or no access |
+| ==Capability and outcome== (van Dijk, 2020; Lythreatis et al., 2022) | Effective use, competencies and offline benefits |
+| ==Malaysian rural-urban== (Gong, 2020; Harris et al., 2017) | Infrastructure and readiness gaps across regions and B40/M40/T20 income tiers |
+| ==Malaysian readiness== (Salman et al., 2014; Zainuddin et al., 2021) | Unequal skills and socio-cultural readiness for e-learning, e-commerce and public services |
+| ==Human rights== (Sanders and Scanlon, 2021; Smith, 2024) | Barrier to healthcare, education and mobility; broadband as a social determinant of health |
+| ==Global governance== (ITU, 2024; UN, 2024) | Universal and ==meaningful connectivity== |`],
+["Global and Malaysian context",`
+- ITU (2026): ==6.3 billion== online, ==2 billion== offline.
+- Malaysia 2025 (DOSM, 2026): individual Internet use ==98.3%==, but computer use ==87.0% urban== and ==65.5% rural==.
+High Internet use can hide large differences in access to particular tools, so ==national averages need careful interpretation==.
+**Meaningful participation** goes beyond connectivity: ==affordability, capabilities, safety and benefits==.
+! Your slides use several ITU estimates. 2.6 billion offline is the 2024 figure, 2.2 billion is 2025, and 2 billion is 2026. Always write the year.`],
+["Three dimensions (levels)",`
+| Level | Dimension | Question |
+| First | ==Access== | Do they have electricity, a suitable device, connectivity and dependable service? |
+| Second | ==Skills and use== | Can they search, evaluate, communicate, create and protect data? |
+| Third | ==Outcomes== | Do they gain real benefits such as learning and opportunities? |
+- Frequent social media use does not equal broad digital literacy.
+- Subramaniam et al. (2023) found inequalities in skills, usage and learning outcomes among Malaysian university students, and noted ==distraction==: more technology does not automatically mean better learning.`],
+["Eight types of divide",`
+| Type | Key point |
+| ==Global== | High-income countries (93% use) versus low-income countries (27%) |
+| ==Geographic== | Urban versus rural; Peninsular versus Sabah and Sarawak |
+| ==Socioeconomic== | Affordability and devices; B40 families often rely on prepaid mobile data |
+| ==Generational== | Younger users versus seniors; confidence, usability, fraud risk |
+| ==Gender== | Women lag by up to 32.9% in developing economies; norms, income, harassment |
+| ==Educational== | Gap in operational, informational and strategic skills; creates the homework gap |
+| ==Democratic== | Those who use digital platforms for civic life versus those who do not |
+| ==Quality of service and device== | Fast fibre and desktops versus slow links, data caps and smartphone-only use |`],
+["Eight determinants",`
+1. ==Income and affordability==: the strongest socioeconomic predictor.
+2. ==Infrastructure and geography==: high last-mile costs, difficult terrain, unreliable electricity.
+3. ==Education and digital literacy==: creates the second-level divide.
+4. ==Age and generational exposure==: steeper learning curves for seniors; young people may still lack academic skills.
+5. ==Gender and socio-cultural norms==: income, decision-making, online harassment.
+6. ==Language and content relevance==: English dominance, little localised content.
+7. ==Policy, regulation and competition==: monopolies raise prices; ==JENDELA== is Malaysia's public-private example.
+8. ==Skills, relevance, accessibility and trust==: people must understand, trust and benefit from services.
+! Types describe **who** is divided. Determinants explain **why**. Effects describe **what happens**.`],
+["Effects",`
+- **Education:** the ==homework gap==. No broadband or laptop means weaker achievement.
+- **Employment:** online recruitment and desktop-only forms exclude workers; fewer upskilling chances.
+- **Healthcare:** no telemedicine, patient portals or online refills; worse chronic disease outcomes.
+- **Business:** small and rural MSMEs miss e-commerce, digital payments and cloud analytics.
+- **Civic life:** difficulty claiming welfare, filing tax and receiving emergency alerts; weaker democratic voice.
+- **Social inequality:** exclusion ==compounds== existing disadvantage and can pass between generations.`],
+["Real-world examples",`
+- **Rural Sabah and Sarawak:** during COVID-19 closures, students in places such as ==Pitas and Bario== climbed trees or hills for signal to sit online exams.
+- **Smartphone-only households:** about 28% of lower-income US adults and many B40 homes; small screens and data caps limit complex work.
+- **Homework gap:** 59% of lower-income US K-12 parents reported digital obstacles in lockdown; students used library and fast-food car parks for Wi-Fi.
+- **Broadband deserts:** over 25% of rural US residents; missed telemedicine and long trips to clinics.
+- **Seniors:** e-wallets, mobile banking and e-government leave many behind when counters close, and raise scam risk.
+- **Global North and South:** slower progress towards the UN Sustainable Development Goals.`],
+["Three policy pillars",`
+| Pillar | Strategies |
+| ==Supply side== (infrastructure and regulation) | National broadband plans, public-private partnerships, rural 5G and fibre, spectrum reform, satellite |
+| ==Demand side== (affordability and access) | Subsidies, free devices for schools, broadband vouchers, zero-rated educational content |
+| ==Human capital and community== | Community digital literacy programmes, ICT in the curriculum, rural telecentres, localised content |
+! Match the policy to the cause. Building towers will not help someone who cannot afford a laptop or lacks the skills to use one.`]
+],
+sort:{q:"Which policy pillar does each strategy belong to?",cats:["Supply side","Demand side","Human capital"],items:[
+["Satellite links for remote villages",0],["Broadband vouchers for low-income homes",1],["Community digital literacy classes",2],["Free laptops for schools",1],["Spectrum and regulatory reform",0],["Content in local languages",2],["Rural telecentres with guidance",2],["Extending fibre and 5G to rural areas",0]]},
+quiz:[
+[0,"Which definition of the digital divide is most complete?",["Inequality in access, skills, use and benefits","A lack of Internet coverage in rural villages","A difference in the price of mobile handsets","Disagreement between social media communities"],"Modern definitions go beyond physical access."],
+[1,"According to DOSM (2026), rural computer usage in Malaysia in 2025 was:",["65.5%","87.0%","98.3%","90.7%"],"Urban computer use was 87.0%. 90.7% is rural household Internet access."],
+[1,"Malaysia's 98.3% Internet use means the digital divide has been solved.",false,"Computer use still differs sharply: 87.0% urban against 65.5% rural."],
+[2,"The second-level digital divide concerns:",["Skills and patterns of use","Physical access to devices","Offline outcomes and benefits","National broadband policy"],"First level is access, second is skills and use, third is outcomes."],
+[2,"Two students have the same laptop and Internet, but only one gains better job opportunities. This is:",["A third-level divide","A first-level divide","A geographic divide","A global divide"],"The third level is about real-life outcomes."],
+[3,"A household connects only through a phone with a data cap. Which type of divide is this?",["Quality of service and device","Democratic participation","Generational","Global"],"They are connected, but with weaker service and devices."],
+[3,"The divide between citizens who use digital platforms for civic life and those who do not is:",["Democratic","Gender","Educational","Geographic"],"It limits participation in e-government and civic discourse."],
+[4,"Which determinant is called the strongest socioeconomic predictor of digital access?",["Income and affordability","Language and content","Age and exposure","Gender and norms"],"Upfront device costs and monthly fees exclude low-income households."],
+[4,"JENDELA is an example of:",["A Malaysian public-private digital initiative","A United Nations report on Internet use","A Malaysian law protecting personal data","A social media campaign against scams"],"It is cited as a proactive framework that lowers barriers."],
+[4,"Networks exist, but villagers see little use in English-only services. Which determinant explains this?",["Language and content relevance","Infrastructure and geography","Income and affordability","Policy and market competition"],"Low perceived value keeps adoption low even where networks exist."],
+[5,"The \"homework gap\" refers to:",["Students lacking home broadband or devices to study","Students forgetting to submit work before a deadline","Teachers setting too little homework in rural schools","Lecturers and students disagreeing about workloads"],"It lowers achievement among low-income and rural students."],
+[6,"Which example shows the generational divide?",["Seniors struggling when bank counters go cashless","Students in Bario climbing hills to get a signal","Low-income nations missing out on e-commerce","B40 homes relying on prepaid mobile data plans"],"Unfamiliar interfaces exclude older adults and raise scam risk."],
+[7,"Broadband vouchers for disadvantaged households are a:",["Demand-side policy","Supply-side policy","Human capital policy","Spectrum policy"],"Demand-side policies address affordability and access."],
+[7,"Rural telecentres that offer shared access and guidance belong to which pillar?",["Human capital and community capacity","Supply-side infrastructure and regulation","Demand-side affordability and subsidies","National strategic broadband planning"],"This pillar builds skills and community support."]
+],
+written:[
+["Explain the three dimensions of the digital divide, with a Malaysian example for each.",["Access: devices, connectivity, electricity","Skills: evaluating, creating, protecting","Outcomes: real-life benefits","A Malaysian example for each","Shows that connectivity alone is not enough"],"The first dimension is access: electricity, devices and dependable connection. Students in interior Sabah and Sarawak who climbed hills for signal lacked this. The second is skills and use: a student may use social media daily but struggle with databases or evaluating sources. The third is outcomes: whether use brings real benefits. Subramaniam et al. (2023) found unequal learning outcomes among Malaysian university students. The three levels show that connectivity alone does not create digital equity."],
+["Analyse three determinants of the digital divide in Malaysia and recommend a policy response to each.",["Three determinants clearly explained","Malaysian context, such as B40, Sabah, Sarawak or Orang Asli","A matching policy for each","Uses the three pillars","A short conclusion"],"Income limits B40 households, who may rely on prepaid data and a single phone. Demand-side subsidies, vouchers and school devices respond to this. Geography is a second cause: difficult terrain in interior Sabah, Sarawak and Orang Asli settlements raises last-mile costs. Supply-side measures such as public-private partnerships under JENDELA, rural fibre and satellite can help. Education is a third: people without digital skills cannot evaluate information or protect their privacy, so community programmes, ICT in schools and telecentres are needed. The pillars must work together, because a network has little value if people cannot afford or use it."],
+["Discuss the effects of the digital divide on education and healthcare.",["Homework gap and its cause","Long-term academic disadvantage","No telemedicine or patient portals","Worse chronic illness management","Example or link to wider inequality"],"In education, students without home broadband or laptops cannot fully use virtual classes, digital textbooks or online research. This homework gap lowers achievement and university readiness among low-income and rural students. In healthcare, disconnected patients cannot use telemedicine, patient portals or online prescription refills, so they travel further, pay more, and may manage chronic illness such as diabetes less well. In both areas digital exclusion adds to existing disadvantage."]
+]});
+TOPICS.push({
+title:"Issues and challenges in digital literacy", short:"Issues and challenges",
+blurb:"Barriers, risks and AI, plus how education and services can respond.",
+take:"Build inclusive, critical, safe and adaptable digital competence.",
+notes:[
+["Digital inequality and meaningful access",`
+High national use can hide household differences. In 2025, ==98.3%== of individuals aged 15 and above used the Internet, while household Internet access was ==99.0% urban== and ==90.7% rural== (DOSM, 2026).
+==Meaningful access== depends on whether the ==device, connection and study time== meet the demands of the task (UNICEF, 2026). Shared devices and data limits interrupt longer work.
+> A smartphone is fine for reading announcements but poor for comparing articles or analysing a spreadsheet. ==Downloadable resources== and ==access to computers== solve different parts of the problem.`],
+["Accessibility and language",`
+Digital content excludes users when its format blocks ==assistive technology==, navigation is unclear, or the language is unfamiliar, even if the content is free (W3C, 2024).
+> A library replaces an ==image-only guide== with searchable text, clear headings and captions, adds Bahasa Melayu and English instructions, and ==tests them with users==.
+**Service design:** unclear labels, weak error messages and controls that cannot be used by keyboard can stay hidden in design reviews. Ask real users to complete a real task, record where they stop, fix it, and ==retest the same task==.`],
+["Competency gaps and educator readiness",`
+- Confidence with familiar apps may ==hide gaps in academic skills==: database searching, source evaluation, citation, file management.
+- Educators may lack training, resources or support. Xu et al. (2025) interviewed ==10 student teachers== and found ==personal, pedagogical and environmental== barriers. Purmayanti (2022) found equipment and skills gaps in Indonesian English teaching.
+- Assess both the search strategy and how students evaluate the result.
+**Diagnose before responding.** A failed online task may be an ==access barrier== (weak connection) or a ==design barrier== (confusing controls, restrictive settings). They look alike from the lecturer's side, so check evidence first.`],
+["Information integrity",`
+- **==Information overload==:** large result sets hide reliable evidence. Compare who produced a claim, when, what population it covers and whether evidence supports it.
+- **Misinformation, disinformation, deepfakes:** ==judging intent requires evidence beyond the claim itself==. For a video announcing a new university policy, find the original statement first.
+- **==Algorithmic filtering==:** rankings and recommendations shape what we see first, and can narrow our evidence, especially on a single platform.
+> Compare your social media feed with a library database and an official source. Which perspectives does each make visible?`],
+["Privacy and online safety",`
+- **==Phishing==** exploits trust in familiar organisations and pressure to act quickly. Young people may know digital services well and still face financial risk (Maurya et al., 2024).
+- CyberSecurity Malaysia (2025) reported a ==spoofed banking email with a malicious attachment==. Do not open it; verify through an official channel found independently.
+- **Privacy:** screenshots, app permissions and cloud links can expose others. Once forwarded, the sender loses control.
+> Before sharing an attendance spreadsheet: check who needs it, ==remove unnecessary fields==, ==restrict permissions== to authorised recipients.`],
+["Generative AI and academic integrity",`
+Generative AI can produce convincing text with ==fabricated references, unsupported claims or biased representations== (Miao et al., 2024). Students must judge accuracy, protect sensitive data and follow rules on permitted use and disclosure.
+**Trap:** a ==real citation== can be attached to a claim its authors never made. Locate the source and check what the evidence supports.
+Classify each AI claim as ==verified, partly supported or unverified==.
+**Unequal tools:** subscription costs, usage limits and device requirements limit access to advanced AI (Miao and Holmes, 2023). Libraries can offer a supported tool or an equivalent route such as guided reading, judged by the ==same criteria==.`],
+["Wellbeing and technological change",`
+- Notifications and expected instant replies interrupt study. A group can agree on ==response windows==, mute routine alerts and use ==one channel for urgent messages==.
+- ==Skills obsolescence==: updates change menus and tools. Memorised clicks fail; ==transferable skills== last.
+> When the library updates its platform, choosing search terms, applying filters and checking source quality still work.`],
+["Institutional responses",`
+Digital programmes struggle when tools arrive without a clear learning goal, educator support or plans for unreliable connectivity (UNICEF).
+Malaysia's ==Digital Education Policy== (Ministry of Education, 2023) joins teaching, technology and learner support, within ==school education==. A university can borrow the idea: ==lecturers== define outcomes, ==librarians== teach evaluation, ==IT teams== support accessible platforms.
+**Across the professions:** library (compare a report with a secondary interpretation), records (set access permissions), content (verify attribution and captions), systems (verify suspicious account messages).`],
+["DigComp 3.0 in practice",`
+| Area | Challenge | Response |
+| ==Information search, evaluation and management== | Misinformation, overload, filtering | Trace to the source; compare independent sources |
+| ==Communication and collaboration== | Fragmented platforms, inaccessible files, language | One channel, one shared folder, Malay and English |
+| ==Digital content creation== | Fabricated AI citations, bias | Verify, cite, disclose AI use |
+| ==Safety, wellbeing and responsible use== | Phishing, privacy loss, notifications | Official channels, MFA, permissions, response windows |
+| ==Problem identification and solving== | Software changes, device limits | Practise on two interfaces; low-bandwidth guides, device loans |
+! When you design an intervention, include a ==performance indicator== that shows whether users can complete the task, such as the percentage who submit a form without help.`]
+],
+sort:{q:"Match each response to its DigComp 3.0 area.",cats:["Information","Collaboration","Content creation","Safety","Problem solving"],items:[
+["Trace a viral claim to its original source",0],["Use one announcement channel and one shared folder",1],["Disclose AI assistance as required",2],["Enable multifactor authentication",3],["Practise the same task on two interfaces",4],["Agree on response windows",3],["Check AI claims before citing them",2],["Offer device loans and low-bandwidth guides",4]]},
+quiz:[
+[0,"In 2025, household Internet access in rural Malaysia was:",["90.7%","99.0%","65.5%","98.3%"],"Urban households: 99.0%. Individual use: 98.3%. Rural computer use: 65.5%."],
+[0,"Meaningful access depends on whether which three things fit the task?",["Device, connection and study time","Brand, colour and screen brightness","Followers, likes and comments","Password, username and email"],"Shared devices and data limits can interrupt longer work."],
+[1,"Why is an image-only library guide a problem?",["Assistive technology may be unable to read it","It uses more paper than an ordinary text guide","It cannot be displayed on any mobile phone","It always contains inaccurate information"],"Searchable text, headings and captions make it accessible."],
+[1,"After fixing a confusing online form, what should the team do?",["Retest the same task with users","Publish it and close the project","Ask only the designers for a view","Add more images to the front page"],"Retesting the same task shows whether the barrier was removed."],
+[2,"Students who use apps confidently always have strong academic digital skills.",false,"Confidence with familiar apps can hide gaps in searching, evaluation, citation and file management."],
+[2,"Xu et al. (2025) grouped student teachers' barriers as:",["Personal, pedagogical and environmental","Technical, cognitive and social-emotional","Financial, political and geographical","Access, skills and outcomes"],"The study interviewed 10 student teachers."],
+[2,"A quiz page times out for one student only. What should the lecturer do first?",["Check evidence of the cause before responding","Assume that the student did not prepare enough","Cancel the quiz for the whole class at once","Give the student zero marks for not submitting"],"Access and design barriers can look alike from the lecturer's side."],
+[3,"Which activity best reduces the effect of algorithmic filtering?",["Compare a feed, a database and an official source","Follow more accounts that share your own opinion","Read only the first page of the search results","Use a single trusted platform for everything"],"Different sources make different perspectives visible."],
+[4,"A bank email with an attachment asks you to act now. What is the safest response?",["Leave it closed and verify by an official channel","Open the attachment to see whether it is genuine","Reply with your account number to confirm identity","Forward it to classmates and ask for their opinion"],"CyberSecurity Malaysia reported spoofed banking emails with malicious attachments."],
+[4,"Before sharing an attendance spreadsheet, you should:",["Remove unneeded fields and restrict access","Add more details so that it is complete","Share it by public link to save time","Post a screenshot in the class group"],"Keep only necessary fields and limit access to authorised recipients."],
+[5,"If an AI-generated paragraph uses a real citation, its claim must be true.",false,"A real citation can be attached to a claim its authors never made. Check the source."],
+[5,"Which is a known risk of generative AI text?",["Fabricated references","Slower typing speed","Broken hyperlinks only","Too many quotations"],"Other risks are unsupported claims and biased representations."],
+[6,"What is the best protection against skills obsolescence?",["Learning transferable skills","Memorising menu positions","Avoiding software updates","Using only one application"],"Search terms, filters and quality checks work even when the interface changes."],
+[7,"In the suggested university model, who mainly teaches information evaluation?",["Librarians","IT teams","Students","Security guards"],"Lecturers define outcomes, librarians teach evaluation, IT teams support accessible platforms."],
+[8,"Which is the best performance indicator for a digital literacy workshop?",["Percentage of users who complete the task unaided","Number of posters displayed around the campus","Total amount of money spent on the workshop","How many slides the trainer prepared for it"],"The indicator should show whether users can complete the intended task."]
+],
+written:[
+["Discuss how generative AI affects academic integrity and how students should respond.",["Fabricated references, unsupported claims, bias","A real citation can support a false claim","Verify against original sources","Protect sensitive data","Follow rules and disclose use"],"Generative AI can support drafting, but it can also invent references, make unsupported claims and present biased views in confident language. Even a real citation may be attached to a claim its authors never made. If students submit such text unchecked, their work misleads readers and weakens academic integrity. They should locate each source, classify claims as verified, partly supported or unverified, avoid entering sensitive data, follow course rules, disclose permitted use, and remain responsible for the final work."],
+["Design an inclusive digital literacy intervention for new university students and give one performance indicator.",["States a clear problem and goal","Practical activity with feedback","Inclusive features: accessibility, language, low bandwidth, devices","Roles for lecturers, librarians and IT","A measurable performance indicator"],"Problem: many new students use apps confidently but struggle to find and evaluate scholarly articles. Goal: each student can locate one relevant article and justify its credibility. A librarian models a search, students practise in pairs and explain their choices, and the lecturer gives feedback. For inclusion, guides are provided in Bahasa Melayu and English as searchable text with captions, with a low-bandwidth version and library computers for those without laptops. IT staff test the platform by keyboard and phone. Performance indicator: at least 80% of participants independently find an article and correctly explain its credibility using an unfamiliar source, compared with their result before the workshop."],
+["Explain two online safety risks for students and recommend a response to each.",["Two risks, such as phishing and privacy loss","How each risk works","Specific response for each","Local or realistic example"],"Phishing exploits trust in familiar organisations and pressure to act quickly. CyberSecurity Malaysia (2025) reported a spoofed banking email carrying a malicious attachment. Students should not open the attachment, should verify through an official channel found independently, and should enable MFA. Privacy loss is a second risk: sharing screenshots or open cloud links can expose classmates' details, and the sender loses control once a file is forwarded. Students should remove unnecessary fields, restrict permissions to authorised people and get consent."]
+]});
+
+/* Flashcards: one list per topic, [term, meaning] */
+const CARDS = [
+[["Digital literacy","Ability to access, understand, evaluate, create and communicate information through digital technologies safely, ethically and effectively."],["Epistemology","The study of knowledge, evidence, justification and the grounds for belief."],["Lateral reading","Leaving a website to investigate its source and claims elsewhere."],["Connectivism","Siemens (2005): learning through connections among people and information sources in a network."],["Branching literacy","Navigating nonlinear information, such as links, without losing focus."],["Reproduction literacy","Creating meaningful new content from existing material, with attribution."],["Ng's three dimensions","Technical, cognitive and social-emotional."],["DigComp's five areas","Information and data literacy; communication and collaboration; content creation; safety; problem-solving."],["Six claim questions","Identify, trace, examine, compare, judge, reconsider."]],
+[["Information skills","Practical abilities to recognise a need, locate material, judge its usefulness and apply it responsibly."],["Information need","The gap between what we know and what we need to know."],["Information source","A person, document, organisation or system that provides information."],["Information overload","Too many messages, documents and results, which hides what matters."],["Five-step process","Identify, locate, evaluate, organise, use."],["Out-of-context information","True material attached to the wrong date, place or event."],["PISA 2022: 73% and 51%","73% easily find online resources; 51% easily evaluate quality. Both are self-reported."],["Digital literacy and information skills","Digital literacy enables action; information skills guide action."]],
+[["Browser and search engine","A browser displays web content. A search engine helps you discover it."],["Internet and Web","The Internet is the network infrastructure. The Web is linked resources accessed through it."],["SaaS","Software as a Service: provider-managed applications, such as an online office suite."],["PaaS","Platform as a Service: an environment to develop and deploy applications."],["IaaS","Infrastructure as a Service: virtual servers and storage."],["Five cloud characteristics","On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service."],["Six web evaluation checks","Authority, evidence, currency, purpose, context, corroboration."],["LMS","Learning Management System: organises resources, assignments, quizzes, feedback and progress."],["site: and filetype:","site: limits a search to one domain. filetype: limits it to one document format."]],
+[["Digital governing policies","Laws, institutional rules, standards and procedures for managing technology and information."],["Dark patterns","Interface designs that obscure choices or steer users into sharing more data."],["Digital piracy","Unauthorised copying, distribution or making available of copyright-protected material."],["Zero-rating","Traffic from selected apps does not count towards the data allowance."],["PDPA seven principles","General; Notice and Choice; Disclosure; Security; Retention; Data Integrity; Access."],["NIST CSF 2.0 functions","Govern, Identify, Protect, Detect, Respond, Recover."],["Digital trust","Expectation that digital services and providers protect stakeholder interests and uphold societal values."],["CC BY, NC, SA, ND","Attribution; NonCommercial; ShareAlike; NoDerivatives."],["Four net neutrality questions","Justification, proportionality, transparency, comparable treatment."]],
+[["Digital citizenship","Participating online responsibly, critically, respectfully and inclusively."],["Netiquette","Norms of polite and responsible communication online."],["Active and passive footprint","Active: traces you create on purpose. Passive: usage logs and browsing information."],["Phishing","Deceptive messages used to obtain information, money or access."],["Social engineering","Exploiting trust, urgency, fear or authority to manipulate people."],["Misinformation and disinformation","Misinformation has no intent to deceive. Disinformation is deliberate."],["Deepfake","Synthetic or manipulated media that can impersonate people or events."],["Echo chamber","A community that repeatedly reinforces similar views."],["Fair dealing","The Malaysian copyright concept, not the same as United States fair use."]],
+[["Digital divide","Inequality in digital access, skills, use and tangible benefits."],["Three levels of divide","First: access. Second: skills and use. Third: outcomes."],["Homework gap","Students lack the home broadband or devices needed to study."],["Broadband desert","An area without high-speed Internet infrastructure."],["Meaningful connectivity","Affordable, safe, reliable, good-speed Internet on a suitable device."],["Supply-side policy","Infrastructure and regulation: broadband plans, 5G, fibre, satellite."],["Demand-side policy","Affordability and access: subsidies, devices, vouchers."],["Human capital policy","Digital literacy programmes, ICT in schools, telecentres, local content."],["Eight types of divide","Global, geographic, socioeconomic, generational, gender, educational, democratic, quality of service and device."]],
+[["Meaningful access","The device, connection and study time all meet the demands of the task."],["Access barrier and design barrier","Access: weak connection or no device. Design: confusing controls or restrictive settings."],["Algorithmic filtering","Rankings and recommendations shape which content users see first."],["Fabricated reference","A source invented by AI that does not exist."],["Skills obsolescence","Familiar procedures stop working because technology changes."],["Transferable skills","Skills that work across tools, such as choosing search terms and checking quality."],["Performance indicator","A measure showing whether users can complete the intended task."],["DigComp 3.0 five areas","Information; communication and collaboration; content creation; safety and wellbeing; problem solving."]]
+];
+
+</script>
+<script>
+{
+const app=document.getElementById('app'),KEY='iml512';
+let S={done:{},best:{},wrong:{},known:{},text:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const BANK=TOPICS.flatMap((t,ti)=>t.quiz.map((q,qi)=>({id:ti+'-'+qi,t:ti,sec:q[0],q:q[1],tf:!Array.isArray(q[2]),opts:Array.isArray(q[2])?q[2]:null,ans:Array.isArray(q[2])?q[2][0]:(q[2]?'True':'False'),why:q[3]})));
+
+/* notes markup to HTML */
+const inline=s=>esc(s).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function md(src){let out='',mode='',buf=[];
+  const flush=()=>{if(!buf.length)return;
+    if(mode==='ul'||mode==='ol')out+=`<${mode}>${buf.map(x=>`<li>${inline(x)}</li>`).join('')}</${mode}>`;
+    if(mode==='t'){const r=buf.map(x=>x.replace(/^\||\|$/g,'').split('|').map(c=>inline(c.trim())));out+=`<div class="tw"><table><thead><tr>${r[0].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+    buf=[];mode=''};
+  const push=(m,v)=>{if(mode!==m)flush();mode=m;buf.push(v)};
+  for(const l of src.trim().split('\n')){let m;
+    if(l.startsWith('- '))push('ul',l.slice(2));
+    else if(m=l.match(/^\d+\. (.*)/))push('ol',m[1]);
+    else if(l.startsWith('|'))push('t',l);
+    else{flush();
+      if(l.startsWith('> '))out+=`<div class="eg"><b>Example:</b> ${inline(l.slice(2))}</div>`;
+      else if(l.startsWith('! '))out+=`<div class="tip"><b>Exam tip:</b> ${inline(l.slice(2))}</div>`;
+      else if(l.trim())out+=`<p>${inline(l)}</p>`}}
+  flush();return out}
+
+const doneCount=i=>TOPICS[i].notes.filter((_,j)=>S.done[i+'-'+j]).length;
+const wrongs=()=>BANK.filter(q=>S.wrong[q.id]);
+
+/* HOME */
+const POS=[[50,10],[85,25],[86,54],[78,85],[22,85],[14,54],[15,25]];
+function home(){
+  const next=TOPICS.findIndex((t,i)=>doneCount(i)<t.notes.length),started=Object.keys(S.done).length>0,n=next<0?0:next;
+  app.innerHTML=`<section class="blue"><div class="wrap"><div class="map">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${POS.map(([x,y])=>`<path vector-effect="non-scaling-stroke" d="M50 50 Q${(50+x)/2} ${y} ${x} ${y}"/>`).join('')}</svg>
+  <div class="core blue"><h1>Digital Literacy</h1><p>Seven topics of notes, with a quiz, a sorting game and written questions for each.</p><div class="row" style="justify-content:center"><a class="btn hi" href="#topic-${n+1}">${started?'Continue':'Start'} topic ${n+1}</a></div></div>
+  ${TOPICS.map((t,i)=>{const d=doneCount(i),b=S.best[i];return `<a class="node" href="#topic-${i+1}" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><strong>${i+1}. ${t.short}</strong><span><small>${d} of ${t.notes.length} sections done${b!=null?`, best quiz ${b}%`:''}</small><span class="bar" style="display:block;margin-top:6px"><i style="width:${d/t.notes.length*100}%"></i></span></span></a>`}).join('')}
+  </div></div></section>
+  <div class="wrap ways">
+  <section><h2>Cover the key words</h2><p>Open any topic and press “Hide key words”. Say each highlighted term from memory, then tap to check it.</p><a class="btn line" href="#topic-${n+1}">Open notes</a></section>
+  <section><h2>Test yourself</h2><p>${BANK.length} questions with explained answers. Choose your topics, then practise one by one or sit a timed exam.</p><a class="btn line" href="#quiz">Set up a quiz</a></section>
+  <section><h2>Flip the cards</h2><p>${CARDS.flat().length} key terms. Cards you still find hard keep coming back until you know them.</p><a class="btn line" href="#cards">Open flashcards</a></section></div>`}
+
+/* TOPIC */
+function topic(i){const t=TOPICS[i];
+  app.innerHTML=`<section class="blue top"><div class="wrap"><h1>${i+1}. ${t.title}</h1><p>${t.blurb}</p></div></section>
+  <div class="wrap cols"><aside aria-label="On this page"><h3 style="padding:0 10px 8px">On this page</h3>${t.notes.map((s,j)=>`<a href="#" data-go="s${j}" class="${S.done[i+'-'+j]?'done':''}">${s[0]}</a>`).join('')}<a href="#" data-go="sort">Sorting game</a><a href="#" data-go="written">Written questions</a><a href="#" data-go="key">Answer key</a></aside>
+  <article><div class="tool row noprint"><button class="btn line" id="hide" aria-pressed="false">Hide key words</button><button class="btn" id="tq">Quiz on this topic</button></div>
+  ${t.notes.map((s,j)=>`<section class="sec" id="s${j}"><h2>${s[0]}</h2>${md(s[1])}<label class="chk noprint"><input type="checkbox" data-done="${j}" ${S.done[i+'-'+j]?'checked':''}> I know this section</label></section>`).join('')}
+  <section class="sec"><h2>Key takeaway</h2><p style="font-size:1.2rem">${t.take}</p></section>
+  <section class="sec" id="sort"><h2>Sorting game</h2><p>${t.sort.q}</p><div id="sg"></div></section>
+  <section class="sec" id="written"><h2>Written questions</h2><p>Write your answer first. Then open the model answer and tick the points you covered.</p>
+  ${t.written.map((w,k)=>`<div class="item"><h3 style="margin-top:10px">${w[0]}</h3><textarea id="w${i}-${k}" aria-label="Your answer to: ${esc(w[0]).replace(/"/g,'&quot;')}" placeholder="Your answer">${esc(S.text[i+'-'+k]||'')}</textarea><button class="btn line" data-model="${k}" aria-expanded="false">Show model answer</button><div id="m${k}" hidden><p><b>Points to include</b> <span class="muted" data-count></span></p>${w[1].map(p=>`<div><label class="chk" style="font-weight:400"><input type="checkbox" data-pt> ${p}</label></div>`).join('')}<div class="eg"><b>Model answer:</b> ${w[2]}</div></div></div>`).join('')}</section>
+  <section class="sec" id="key"><h2>Answer key</h2><p>All ${t.quiz.length} quiz questions for this topic. Open one to see its answer.</p>${BANK.filter(q=>q.t===i).map((q,k)=>`<details><summary>${k+1}. ${q.tf?'True or false: ':''}${esc(q.q)}</summary><p><b>${esc(q.ans)}</b>. ${esc(q.why)}</p></details>`).join('')}</section>
+  <div class="row" style="padding-top:28px;justify-content:space-between">${i?`<a class="btn line" href="#topic-${i}">Topic ${i}: ${TOPICS[i-1].short}</a>`:'<span></span>'}${i<6?`<a class="btn" href="#topic-${i+2}">Topic ${i+2}: ${TOPICS[i+1].short}</a>`:`<a class="btn" href="#quiz">Quiz on all topics</a>`}</div></article></div>`;
+  const art=app.querySelector('article');
+  app.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView()});
+  app.querySelectorAll('.sec').forEach(s=>s.style.scrollMarginTop='132px');
+  app.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{const k=i+'-'+c.dataset.done;c.checked?S.done[k]=1:delete S.done[k];save();app.querySelector(`[data-go=s${c.dataset.done}]`).classList.toggle('done',c.checked)});
+  const marks=art.querySelectorAll('mark'),hide=document.getElementById('hide');
+  hide.onclick=()=>{const on=art.classList.toggle('cover');hide.setAttribute('aria-pressed',on);hide.textContent=on?'Show key words':'Hide key words';marks.forEach(m=>{m.classList.remove('show');if(on){m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Hidden key word. Press to reveal.')}else{m.removeAttribute('tabindex');m.removeAttribute('role');m.removeAttribute('aria-label')}})};
+  const flip=m=>{if(!art.classList.contains('cover'))return;const s=m.classList.toggle('show');s?m.removeAttribute('aria-label'):m.setAttribute('aria-label','Hidden key word. Press to reveal.')};
+  marks.forEach(m=>{m.onclick=()=>flip(m);m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(m)}}});
+  document.getElementById('tq').onclick=()=>{pending={pool:BANK.filter(q=>q.t===i),mode:'practice',label:t.short,ti:i};location.hash='quiz'};
+  app.querySelectorAll('textarea').forEach((x,k)=>x.oninput=()=>{S.text[i+'-'+k]=x.value;save()});
+  app.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{const m=document.getElementById('m'+b.dataset.model);m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);b.textContent=m.hidden?'Show model answer':'Hide model answer'});
+  t.written.forEach((w,k)=>{const m=document.getElementById('m'+k),p=m.querySelectorAll('[data-pt]'),c=m.querySelector('[data-count]'),u=()=>c.textContent=`(${[...p].filter(x=>x.checked).length} of ${p.length} covered)`;p.forEach(x=>x.onchange=u);u()});
+  sortGame(t.sort)}
+
+function sortGame(g){const box=document.getElementById('sg');let left=g.items.length,first=0;
+  box.innerHTML=shuffle(g.items).map(([txt,c])=>`<div class="item" data-c="${c}"><p>${txt}</p><div class="row">${g.cats.map((x,k)=>`<button class="pill" data-k="${k}">${x}</button>`).join('')}</div></div>`).join('')+`<p id="sgr" role="status"><b>${left} left to sort</b></p><button class="btn line" id="again">Shuffle and restart</button>`;
+  box.querySelectorAll('.item').forEach(it=>{let tries=0;it.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{tries++;const ok=b.dataset.k===it.dataset.c;b.classList.add(ok?'ok':'no');b.disabled=true;
+    if(ok){it.querySelectorAll('.pill').forEach(x=>x.disabled=true);left--;if(tries===1)first++}
+    document.getElementById('sgr').innerHTML=`<b>${ok?'Correct.':'Not that one. Try again.'} ${left?left+' left to sort':`Finished: ${first} of ${g.items.length} right first time.`}</b>`})});
+  document.getElementById('again').onclick=()=>sortGame(g)}
+
+/* QUIZ */
+let pending=null,timer=null,keys=null;
+function quizSetup(){if(pending){const p=pending;pending=null;return run(p)}
+  const w=wrongs();let sel=new Set(TOPICS.map((_,i)=>i)),num=20,mode='practice';
+  app.innerHTML=`<div class="wrap stage"><h1>Set up a quiz</h1>
+  <fieldset><legend>Topics</legend><div class="row" id="qt">${TOPICS.map((t,i)=>`<button class="pill" aria-pressed="true" data-i="${i}">${i+1}. ${t.short}</button>`).join('')}</div><button class="pill" id="none" style="margin-top:10px">Clear all</button></fieldset>
+  <fieldset><legend>Number of questions</legend><div class="row" id="qn">${[10,20,40,'All'].map(n=>`<button class="pill" aria-pressed="${n===20}" data-n="${n}">${n}</button>`).join('')}</div></fieldset>
+  <fieldset><legend>Style</legend><div class="row" id="qm"><button class="pill" aria-pressed="true" data-m="practice">Practice: answer after each question</button><button class="pill" aria-pressed="false" data-m="exam">Exam: timed, answers at the end</button></div></fieldset>
+  <div class="row"><button class="btn" id="go"></button>${w.length?`<button class="btn line" id="mist">Practise my ${w.length} mistake${w.length>1?'s':''}</button>`:''}</div></div>`;
+  const go=document.getElementById('go'),upd=()=>{const pool=BANK.filter(q=>sel.has(q.t)).length,n=num==='All'?pool:Math.min(num,pool);go.disabled=!pool;go.textContent=pool?`Start ${n} questions`:'Choose a topic';document.getElementById('none').textContent=sel.size?'Clear all':'Select all'};
+  const pt=()=>document.querySelectorAll('#qt .pill').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.i)));
+  document.querySelectorAll('#qt .pill').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);pt();upd()});
+  document.getElementById('none').onclick=()=>{sel=sel.size?new Set():new Set(TOPICS.map((_,i)=>i));pt();upd()};
+  const one=(id,f)=>document.querySelectorAll(id+' .pill').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' .pill').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b);upd()});
+  one('#qn',b=>num=b.dataset.n==='All'?'All':+b.dataset.n);one('#qm',b=>mode=b.dataset.m);
+  go.onclick=()=>{const p=shuffle(BANK.filter(q=>sel.has(q.t)));run({pool:num==='All'?p:p.slice(0,num),mode,label:sel.size===1?TOPICS[[...sel][0]].short:'Mixed topics'})};
+  if(w.length)document.getElementById('mist').onclick=()=>run({pool:w,mode:'practice',label:'My mistakes'});
+  upd()}
+
+function run(cfg){const qs=shuffle(cfg.pool).map(q=>({...q,o:q.tf?['True','False']:shuffle(q.opts),pick:null})),exam=cfg.mode==='exam',t0=Date.now();let k=0;
+  const clock=()=>{const s=Math.floor((Date.now()-t0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  clearInterval(timer);if(exam)timer=setInterval(()=>{const c=document.getElementById('clk');if(c)c.textContent=clock()},1000);
+  const mark=q=>{q.pick===q.ans?delete S.wrong[q.id]:S.wrong[q.id]=1};
+  function show(focus){const q=qs[k],last=k===qs.length-1;
+    app.innerHTML=`<div class="wrap stage"><div class="row" style="justify-content:space-between"><b>Question ${k+1} of ${qs.length}</b><span class="muted">${cfg.label}${exam?` <span id="clk" style="margin-left:14px">${clock()}</span>`:''}</span></div><div class="prog"><i style="width:${(k+1)/qs.length*100}%"></i></div>
+    <h2 id="qh" tabindex="-1" style="outline:0">${q.tf?'True or false: ':''}${esc(q.q)}</h2><div style="margin-top:20px">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('')}</div><div id="fb" role="status"></div>
+    <div class="row" style="margin-top:20px">${exam&&k?'<button class="btn line" id="back">Previous</button>':''}<button class="btn" id="next">${last?'See my result':'Next question'}</button><button class="btn line" id="quit">${exam?'Leave exam':'Leave quiz'}</button></div></div>`;
+    const os=[...app.querySelectorAll('.opt')],nx=document.getElementById('next');
+    const paint=()=>{if(exam){os.forEach((b,j)=>{const p=q.o[j]===q.pick;b.classList.toggle('pick',p);b.setAttribute('aria-pressed',p)});return}
+      if(q.pick==null){nx.disabled=true;return}
+      nx.disabled=false;os.forEach((b,j)=>{b.disabled=true;const o=q.o[j];if(o===q.ans){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<em>Correct</em>')}else if(o===q.pick){b.classList.add('no');b.insertAdjacentHTML('beforeend','<em>Your answer</em>')}});
+      document.getElementById('fb').innerHTML=`<div class="eg"><b>${q.pick===q.ans?'Correct.':'Not quite.'}</b> ${q.pick===q.ans?'':`The answer is “${esc(q.ans)}”. `}${esc(q.why)}<br><span class="muted">Notes: topic ${q.t+1}, ${esc(TOPICS[q.t].notes[q.sec][0])}</span></div>`};
+    const choose=j=>{if(!q.o[j]||(!exam&&q.pick!=null))return;q.pick=q.o[j];if(!exam){mark(q);save()}paint();if(!exam)nx.focus({preventScroll:true})};
+    os.forEach((b,j)=>b.onclick=()=>choose(j));
+    nx.onclick=()=>{if(last)end();else{k++;show(true)}};
+    const bk=document.getElementById('back');if(bk)bk.onclick=()=>{k--;show(true)};
+    document.getElementById('quit').onclick=()=>{stop();quizSetup();window.scrollTo(0,0)};
+    keys=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const j='abcd'.indexOf(e.key.toLowerCase());if(j>-1&&e.key.length===1)choose(j)};
+    paint();if(focus){window.scrollTo(0,0);document.getElementById('qh').focus({preventScroll:true})}}
+  function end(){const time=clock();stop();if(exam)qs.forEach(mark);const right=qs.filter(q=>q.pick===q.ans).length,pc=Math.round(right/qs.length*100);
+    if(cfg.ti!=null)S.best[cfg.ti]=Math.max(S.best[cfg.ti]||0,pc);save();
+    const by=TOPICS.map((t,i)=>{const a=qs.filter(q=>q.t===i);return{i,n:a.length,r:a.filter(q=>q.pick===q.ans).length}}).filter(x=>x.n);
+    const miss=qs.filter(q=>q.pick!==q.ans);
+    app.innerHTML=`<div class="wrap stage"><h1 id="qh" tabindex="-1" style="outline:0">Your result</h1><p class="score">${right}/${qs.length}</p><p>${pc}% correct${exam?` in ${time}`:''}. ${miss.length?'Read the explanations below, then practise your mistakes.':'Every answer was right.'}</p>
+    <div class="row">${miss.length?'<button class="btn" id="redo">Practise these mistakes</button>':''}<button class="btn line" id="new">New quiz</button></div>
+    ${by.length>1?`<h2 style="margin-top:36px">By topic</h2>${by.map(x=>`<div class="res"><a href="#topic-${x.i+1}">${x.i+1}. ${TOPICS[x.i].short}</a><div class="prog"><i style="width:${x.r/x.n*100}%"></i></div><span>${x.r}/${x.n}</span></div>`).join('')}`:''}
+    <h2 style="margin-top:36px">Answers</h2>${qs.map((q,j)=>{const ok=q.pick===q.ans;return `<details ${ok?'':'open'}><summary>${j+1}. ${esc(q.q)} <span style="color:var(--${ok?'ok':'no'})">${ok?'Correct':'Wrong'}</span></summary><p>${ok?'':`Your answer: ${q.pick?esc(q.pick):'not answered'}<br>`}<b>Answer: ${esc(q.ans)}</b><br>${esc(q.why)}</p></details>`}).join('')}</div>`;
+    window.scrollTo(0,0);document.getElementById('qh').focus({preventScroll:true});
+    if(miss.length)document.getElementById('redo').onclick=()=>run({pool:miss,mode:'practice',label:'My mistakes'});
+    document.getElementById('new').onclick=()=>{quizSetup();window.scrollTo(0,0)}}
+  show(true)}
+const stop=()=>{clearInterval(timer);keys=null};
+addEventListener('keydown',e=>keys&&keys(e));
+
+/* FLASHCARDS */
+let deckT='all';
+function cards(){
+  const all=CARDS.flatMap((c,t)=>c.map((x,j)=>({id:t+'-'+j,t,f:x[0],b:x[1]}))).filter(c=>deckT==='all'||c.t===+deckT);
+  let q=shuffle(all.filter(c=>!S.known[c.id])),back=false;
+  app.innerHTML=`<div class="wrap stage"><h1>Flashcards</h1><p><label for="dk">Topic</label> <select id="dk" style="min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);max-width:100%"><option value="all">All topics</option>${TOPICS.map((t,i)=>`<option value="${i}" ${deckT===String(i)?'selected':''}>${i+1}. ${t.short}</option>`).join('')}</select></p><div id="fc"></div></div>`;
+  document.getElementById('dk').onchange=e=>{deckT=e.target.value;cards()};
+  const box=document.getElementById('fc');
+  function draw(){const known=all.filter(c=>S.known[c.id]).length;
+    if(!q.length){box.innerHTML=`<h2 style="margin:28px 0 12px">You know all ${all.length} cards here</h2><button class="btn" id="rs">Study them again</button>`;document.getElementById('rs').onclick=()=>{all.forEach(c=>delete S.known[c.id]);save();cards()};return}
+    const c=q[0];box.innerHTML=`<p class="muted">${known} of ${all.length} known. Topic ${c.t+1}: ${TOPICS[c.t].short}</p><button class="card ${back?'back':''}" id="cd" aria-live="polite">${esc(back?c.b:c.f)}</button><div class="row" style="margin-top:16px">${back?'<button class="btn" id="yes">I knew it</button><button class="btn line" id="nah">Show me again later</button>':'<button class="btn" id="fl">Show meaning</button>'}</div>`;
+    const fl=()=>{back=!back;draw();document.getElementById(back?'yes':'fl').focus({preventScroll:true})};
+    document.getElementById('cd').onclick=fl;
+    if(back){document.getElementById('yes').onclick=()=>{S.known[c.id]=1;save();q.shift();back=false;draw()};document.getElementById('nah').onclick=()=>{q.push(q.shift());back=false;draw()}}else document.getElementById('fl').onclick=fl}
+  draw()}
+
+/* ROUTES */
+function route(){stop();const h=location.hash.slice(1)||'home',m=h.match(/^topic-([1-7])$/);
+  if(m)topic(m[1]-1);else if(h==='quiz')quizSetup();else if(h==='cards')cards();else home();
+  document.title=(m?TOPICS[m[1]-1].title:h==='quiz'?'Quiz':h==='cards'?'Flashcards':'Digital Literacy')+' | IML512 revision';
+  document.querySelectorAll('nav a').forEach(a=>{const x=a.hash.slice(1);(x===h||(x==='home'&&h!=='quiz'&&h!=='cards'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  window.scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);
+document.querySelector('nav a[href="#quiz"]').onclick=()=>{if(location.hash==='#quiz')route()};
+const rb=document.getElementById('reset');let armed=0;
+rb.onclick=()=>{if(!armed){armed=1;rb.textContent='Press again to clear everything';setTimeout(()=>{armed=0;rb.textContent='Clear my progress'},4000);return}S={done:{},best:{},wrong:{},known:{},text:{}};save();armed=0;rb.textContent='Clear my progress';route()};
+route();
+}
+</script>
+</body>
+</html>
